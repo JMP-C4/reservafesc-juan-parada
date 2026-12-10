@@ -1,5 +1,5 @@
 # reservafesc-juan-parada
 Aplicación web para reservar aulas y equipos del programa.
-###Integrantes:
+### Integrantes:
 Juan Marco Parada
 David Gustavo Gonzalez
