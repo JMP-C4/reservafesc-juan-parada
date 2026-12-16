@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReservaFESC · Reservar un aula</title>
+  </head>
+  <body>
+    <header>
+      <p>ReservaFESC</p>
+      <nav aria-label="Navegación principal">
+        <a href="index.html">Aulas</a>
+        <a href="reserva.html">Reservar</a>
+        <a href="login.html">Ingresar</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Reservar un aula</h1>
+
+      <form action="/reservas" method="post">
+        <p>
+          <label for="aula">Aula</label>
+          <select id="aula" name="aula">
+            <option value="A103">A103</option>
+            <option value="B201">B201</option>
+            <option value="C305">C305</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required>
+        </p>
+
+        <p>
+          <label for="franja">Franja</label>
+          <select id="franja" name="franja">
+            <option value="manana">Mañana (6:00 a. m. a 12:00 m.)</option>
+            <option value="tarde">Tarde (12:00 m. a 6:00 p. m.)</option>
+            <option value="noche">Noche (6:00 p. m. a 10:00 p. m.)</option>
+          </select>
+        </p>
+
+        <button type="submit">Reservar</button>
+      </form>
+    </main>
+
+    <footer>
+      <p>Contacto: reservas@ejemplo.com</p>
+    </footer>
+  </body>
+</html>
