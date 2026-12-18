@@ -1,0 +1,888 @@
+/* ==========================================================
+   ReservaFESC · Estilos globales (mockup Figma "aula · espacios")
+   Mobile-first: los estilos base son para celular y la única
+   media query (min-width: 48rem = 768px) arma el diseño con
+   barra lateral para tablet y escritorio.
+   El tema oscuro solo cambia los valores de las variables.
+   ========================================================== */
+
+/* ---------- 1. Variables · tema claro ---------- */
+:root {
+  /* Colores */
+  --color-fondo: #f2f5f3;            /* fondo general */
+  --color-lateral: #f7f9f8;          /* barra lateral */
+  --color-superficie: #ffffff;       /* tarjetas y paneles */
+  --color-borde: #e1e7e3;
+  --color-texto: #1b2b24;            /* títulos y texto principal */
+  --color-texto-suave: #5b6b63;      /* subtítulos, datos */
+  --color-primario: #1f4d3d;         /* botones, logo */
+  --color-primario-hover: #163a2e;
+  --color-sobre-primario: #ffffff;   /* texto sobre botones */
+  --color-suave: #dcece3;            /* menú activo, franja elegida */
+  --color-etiqueta: #e8f2ec;         /* etiquetas de tarjeta */
+  --color-destacado: #d5e9dd;        /* banner "Espacios que se adaptan a ti" */
+  --color-destacado-circulo: #c4e0cf;
+  --color-exito: #2f8a5b;            /* punto "Disponible" */
+  --color-foco: #2f8a5b;
+
+  /* Fondos ilustrados de las tarjetas */
+  --aula-nube: #b9d8c8;
+  --aula-olivo: #d4e3ae;
+  --aula-horizonte: #c6d9d6;
+  --aula-forma: rgba(255, 255, 255, 0.45);
+
+  /* Tipografía */
+  --fuente-base: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  --texto-xs: 0.6875rem;   /* 11px: etiquetas en mayúscula */
+  --texto-sm: 0.8125rem;   /* 13px */
+  --texto-base: 0.9375rem; /* 15px */
+  --texto-md: 1.125rem;    /* 18px */
+  --texto-lg: 1.375rem;    /* 22px */
+  --texto-xl: 1.75rem;     /* 28px */
+
+  /* Espaciado */
+  --espacio-xs: 0.25rem;
+  --espacio-sm: 0.5rem;
+  --espacio-md: 1rem;
+  --espacio-lg: 1.5rem;
+  --espacio-xl: 2rem;
+
+  /* Formas */
+  --radio-sm: 0.5rem;
+  --radio: 0.75rem;
+  --radio-lg: 1rem;
+  --radio-pildora: 999rem;
+  --sombra: 0 0.0625rem 0.25rem rgba(16, 40, 30, 0.06);
+  --ancho-lateral: 15rem;
+}
+
+/* ---------- 1b. Variables · tema oscuro (solo cambian valores) ---------- */
+:root[data-tema="oscuro"] {
+  --color-fondo: #1d201e;
+  --color-lateral: #191c1a;
+  --color-superficie: #282c29;
+  --color-borde: #3a403c;
+  --color-texto: #f1f4f2;
+  --color-texto-suave: #a7b2ac;
+  --color-primario: #a6dcbf;
+  --color-primario-hover: #bfe8d1;
+  --color-sobre-primario: #15302a;
+  --color-suave: #2f4a3c;
+  --color-etiqueta: #34503f;
+  --color-destacado: #3b5a49;
+  --color-destacado-circulo: #46685a;
+  --color-exito: #7fd1a5;
+  --color-foco: #a6dcbf;
+
+  --aula-nube: #4b6a57;
+  --aula-olivo: #5c6146;
+  --aula-horizonte: #4d605f;
+  --aula-forma: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  font-size: var(--texto-base);
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--texto-xl);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: var(--texto-md);
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 0.1875rem solid var(--color-foco);
+  outline-offset: 0.125rem;
+}
+
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.texto-suave {
+  color: var(--color-texto-suave);
+}
+
+.sobretitulo {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- 3. Estructura general ---------- */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- 4. Barra lateral (en celular es la barra superior) ---------- */
+.lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+  padding: var(--espacio-md);
+  background-color: var(--color-lateral);
+  border-bottom: 0.0625rem solid var(--color-borde);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  text-decoration: none;
+}
+
+.marca__icono {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radio-sm);
+  font-weight: 700;
+  color: var(--color-sobre-primario);
+  background-color: var(--color-primario);
+}
+
+.marca__texto {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--texto-md);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.marca__texto small {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Menú: Flexbox (una fila de pestañas en celular, columna en escritorio) */
+.menu__titulo,
+.lateral__cuenta,
+.usuario {
+  display: none;                 /* en celular se muestran en el pie */
+}
+
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs);
+}
+
+.menu__enlace {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  padding: var(--espacio-sm) var(--espacio-md);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+  text-decoration: none;
+  border-radius: var(--radio-sm);
+}
+
+.menu__enlace:hover {
+  color: var(--color-texto);
+}
+
+.menu__enlace--activo {
+  font-weight: 600;
+  color: var(--color-texto);
+  background-color: var(--color-suave);
+}
+
+.menu__icono {
+  display: none;
+  width: 1rem;
+  text-align: center;
+}
+
+/* Usuario (pie de la barra lateral) */
+.usuario {
+  align-items: center;
+  gap: var(--espacio-sm);
+  padding-top: var(--espacio-md);
+  border-top: 0.0625rem solid var(--color-borde);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  background-color: var(--color-suave);
+}
+
+.usuario__nombre {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+
+.usuario__rol {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* ---------- 5. Contenido principal ---------- */
+.principal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-lg);
+  padding: var(--espacio-md);
+}
+
+/* Barra superior: migas de pan + tema + ayuda */
+.barra-superior {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-sm);
+  padding-bottom: var(--espacio-md);
+  border-bottom: 0.0625rem solid var(--color-borde);
+}
+
+.migas {
+  color: var(--color-texto-suave);
+}
+
+.migas a {
+  text-decoration: none;
+}
+
+.barra-superior__acciones {
+  display: flex;
+  gap: var(--espacio-sm);
+}
+
+/* Selector de tema (claro / oscuro) */
+.tema {
+  display: flex;
+  padding: 0.1875rem;
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-suave);
+}
+
+.tema__opcion {
+  padding: var(--espacio-xs) var(--espacio-md);
+  font: inherit;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+  background: none;
+  border: none;
+  border-radius: var(--radio-pildora);
+  cursor: pointer;
+}
+
+.tema__opcion[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.boton-contorno {
+  padding: var(--espacio-xs) var(--espacio-md);
+  font-size: var(--texto-xs);
+  text-decoration: none;
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-superficie);
+}
+
+/* Título de la página */
+.titulo-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-md);
+}
+
+.titulo-pagina__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+/* ---------- 6. Botones ---------- */
+.boton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espacio-sm);
+  padding: 0.625rem var(--espacio-lg);
+  font: inherit;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-sobre-primario);
+  background-color: var(--color-primario);
+  border: none;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.boton:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.boton--pequeno {
+  padding: var(--espacio-sm) var(--espacio-md);
+}
+
+.titulo-pagina .boton {
+  width: 100%;                   /* en celular ocupa todo el ancho */
+}
+
+.enlace-flecha {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlace-flecha:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 7. Banner destacado ---------- */
+.destacado {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-md);
+  padding: var(--espacio-lg);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-destacado);
+}
+
+.destacado::after {             /* círculo decorativo */
+  content: "";
+  position: absolute;
+  right: -3rem;
+  bottom: -5rem;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 50%;
+  background-color: var(--color-destacado-circulo);
+}
+
+.destacado__texto {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.destacado__texto h2 {
+  font-size: var(--texto-lg);
+}
+
+.destacado__texto p:last-child {
+  font-size: var(--texto-sm);
+}
+
+.disponibilidad {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-lg);
+  width: 100%;
+  padding: var(--espacio-md);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.disponibilidad__numero {
+  font-size: var(--texto-lg);
+  font-weight: 700;
+}
+
+.disponibilidad__nota {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* ---------- 8. Tarjetas de aulas (Grid) ---------- */
+.seccion-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espacio-md);
+  margin-bottom: var(--espacio-md);
+}
+
+.seccion-cabecera p {
+  font-size: var(--texto-xs);
+}
+
+.tarjetas {
+  display: grid;
+  /* min(13rem, 100%): en pantallas muy angostas (<240px) la tarjeta
+     no puede exigir 13rem y causar scroll horizontal. */
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: var(--espacio-md);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: var(--espacio-sm);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+/* Ilustración de la tarjeta hecha solo con CSS */
+.tarjeta__imagen {
+  position: relative;
+  overflow: hidden;
+  height: 5.5rem;
+  border-radius: var(--radio);
+  background-color: var(--aula-nube);
+  /* tres puestos (cuadrados) dibujados con fondos */
+  background-image:
+    linear-gradient(var(--aula-forma), var(--aula-forma)),
+    linear-gradient(var(--aula-forma), var(--aula-forma)),
+    linear-gradient(var(--aula-forma), var(--aula-forma));
+  background-size: 1.25rem 1.25rem;
+  background-position: 6.25rem 1.75rem, 8.25rem 1.75rem, 10.25rem 1.75rem;
+  background-repeat: no-repeat;
+}
+
+.tarjeta__imagen--olivo {
+  background-color: var(--aula-olivo);
+}
+
+.tarjeta__imagen--horizonte {
+  background-color: var(--aula-horizonte);
+}
+
+.tarjeta__imagen::before {      /* tablero */
+  content: "";
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  width: 4.25rem;
+  height: 3rem;
+  border-radius: var(--radio-sm);
+  background-color: var(--aula-forma);
+}
+
+.tarjeta__imagen::after {       /* círculo */
+  content: "";
+  position: absolute;
+  top: -1.5rem;
+  right: -1.5rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background-color: var(--aula-forma);
+}
+
+.tarjeta__numero {
+  position: absolute;
+  right: var(--espacio-md);
+  bottom: var(--espacio-sm);
+  font-size: var(--texto-md);
+  font-weight: 700;
+}
+
+.tarjeta__cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-sm);
+}
+
+.etiqueta {
+  align-self: flex-start;
+  margin: var(--espacio-sm) 0;
+  padding: var(--espacio-xs) var(--espacio-sm);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radio-pildora);
+  background-color: var(--color-etiqueta);
+}
+
+.tarjeta__titulo {
+  font-size: var(--texto-md);
+}
+
+.tarjeta__dato {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+.tarjeta__acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-sm);
+  margin-top: auto;              /* acciones siempre abajo */
+  padding-top: var(--espacio-md);
+  border-top: 0.0625rem solid var(--color-borde);
+}
+
+.tarjeta__acciones .enlace-flecha {
+  font-size: var(--texto-xs);
+}
+
+.pie-listado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-sm);
+  font-size: var(--texto-xs);
+}
+
+/* ---------- 9. Página de reserva ---------- */
+.pasos {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: var(--espacio-md);
+  font-size: var(--texto-xs);
+}
+
+.pasos__item {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  color: var(--color-texto-suave);
+}
+
+.pasos__numero {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 0.0625rem solid var(--color-borde);
+}
+
+.pasos__item--activo {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.pasos__item--activo .pasos__numero {
+  color: var(--color-sobre-primario);
+  background-color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+/* Formulario + resumen: se acomodan solos con flex-wrap */
+.reserva {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espacio-md);
+}
+
+.panel {
+  padding: var(--espacio-lg);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.reserva__formulario {
+  flex: 2 1 22rem;
+}
+
+.reserva__lateral {
+  flex: 1 1 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+}
+
+.panel__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-sm);
+  margin-bottom: var(--espacio-lg);
+}
+
+.panel__cabecera p {
+  font-size: var(--texto-xs);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.formulario__etiqueta {
+  margin-top: var(--espacio-sm);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+.formulario__campo {
+  width: 100%;
+  padding: 0.625rem var(--espacio-md);
+  font: inherit;
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio-sm);
+}
+
+.formulario__ayuda {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+.formulario__grupo {
+  margin: var(--espacio-sm) 0 0;
+  padding: 0;
+  border: none;
+}
+
+.formulario__grupo legend {
+  padding: 0;
+  margin-bottom: var(--espacio-xs);
+}
+
+/* Franjas horarias: radios con aspecto de botón (Grid) */
+.franjas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: var(--espacio-sm);
+  margin-bottom: var(--espacio-xs);
+}
+
+.franja__input {
+  position: absolute;
+  opacity: 0;
+}
+
+.franja__texto {
+  display: block;
+  padding: 0.625rem;
+  font-size: var(--texto-xs);
+  text-align: center;
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+}
+
+.franja__input:checked + .franja__texto {
+  font-weight: 600;
+  background-color: var(--color-suave);
+  border-color: var(--color-primario);
+}
+
+.franja__input:focus-visible + .franja__texto {
+  outline: 0.1875rem solid var(--color-foco);
+  outline-offset: 0.125rem;
+}
+
+.formulario__pie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+  margin-top: var(--espacio-md);
+  padding-top: var(--espacio-md);
+  border-top: 0.0625rem solid var(--color-borde);
+}
+
+/* Resumen de la reserva */
+.resumen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+  margin: 0;
+}
+
+.resumen dt {
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.resumen dd {
+  margin: 0;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+}
+
+.estado {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  margin-top: var(--espacio-md);
+  padding-top: var(--espacio-md);
+  font-size: var(--texto-xs);
+  border-top: 0.0625rem solid var(--color-borde);
+}
+
+.estado::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-exito);
+}
+
+.panel--ayuda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+  background-color: var(--color-destacado);
+}
+
+.panel--ayuda p {
+  font-size: var(--texto-xs);
+}
+
+/* ---------- 10. Pie (solo celular) ---------- */
+.pie-movil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-md);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+  border-top: 0.0625rem solid var(--color-borde);
+}
+
+.pie-movil a {
+  text-decoration: none;
+}
+
+/* ---------- 11. Tablet y escritorio (768px en adelante) ---------- */
+@media (min-width: 48rem) {
+  .app {
+    display: grid;
+    grid-template-columns: var(--ancho-lateral) 1fr;
+  }
+
+  /* Barra lateral fija a la izquierda */
+  .lateral {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    gap: var(--espacio-lg);
+    padding: var(--espacio-lg) var(--espacio-md);
+    border-bottom: none;
+    border-right: 0.0625rem solid var(--color-borde);
+  }
+
+  .menu__titulo {
+    display: block;
+    margin-bottom: var(--espacio-sm);
+    color: var(--color-texto-suave);
+  }
+
+  .menu__lista {
+    flex-direction: column;
+  }
+
+  .menu__icono {
+    display: inline-block;
+  }
+
+  .lateral__cuenta {
+    display: block;
+  }
+
+  .usuario {
+    display: flex;
+    margin-top: auto;            /* usuario al fondo de la barra */
+  }
+
+  .principal {
+    padding: var(--espacio-lg) var(--espacio-xl) var(--espacio-xl);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .titulo-pagina .boton {
+    width: auto;
+  }
+
+  .disponibilidad {
+    width: auto;
+    min-width: 13rem;
+  }
+
+  .formulario__pie {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pie-movil {
+    display: none;
+  }
+}
