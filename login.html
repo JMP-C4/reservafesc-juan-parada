@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReservaFESC · Iniciar sesión</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header>
+      <p class="marca">ReservaFESC</p>
+      <nav aria-label="Navegación principal">
+        <a href="index.html">Aulas</a>
+        <a href="reserva.html">Reservar</a>
+        <a href="login.html" aria-current="page">Ingresar</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Iniciar sesión</h1>
+      <p class="texto-suave">Ingrese sus credenciales institucionales para acceder a sus reservas.</p>
+
+      <form class="formulario" action="/login" method="post">
+        <p>
+          <label for="correo">Correo institucional</label>
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="estudiante@fesc.edu.co"
+            autocomplete="email"
+            required
+          >
+        </p>
+
+        <p>
+          <label for="contrasena">Contraseña</label>
+          <input
+            type="password"
+            id="contrasena"
+            name="contrasena"
+            placeholder="Ingrese su contraseña"
+            autocomplete="current-password"
+            required
+          >
+        </p>
+
+        <button class="boton" type="submit">Ingresar</button>
+      </form>
+
+      <p class="enlace-secundario">
+        ¿Solo desea consultar aulas? <a href="index.html">Volver al listado</a>.
+      </p>
+    </main>
+
+    <footer>
+      <p>Contacto: reservas@ejemplo.com</p>
+    </footer>
+  </body>
+</html>
