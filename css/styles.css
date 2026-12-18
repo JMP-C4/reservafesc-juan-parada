@@ -1,0 +1,295 @@
+/* ===== 1. Base y variables ===== */
+:root {
+  --color-primario: #b00020;
+  --color-primario-hover: #8c0019;
+  --color-fondo: #f5f5f5;
+  --color-superficie: #ffffff;
+  --color-texto: #222222;
+  --color-texto-suave: #555555;
+  --color-borde: #cccccc;
+  --color-sobre-primario: #ffffff;
+  --color-foco: #0b57d0;
+  --espacio: 1rem;
+  --radio: 0.5rem;
+  --sombra: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Parte B3 · Variante oscura (solo variables) */
+:root[data-tema="oscuro"] {
+  --color-primario: #ff6b81;
+  --color-primario-hover: #ff8c9d;
+  --color-fondo: #12151a;
+  --color-superficie: #1c2128;
+  --color-texto: #f0f3f6;
+  --color-texto-suave: #b8c0cc;
+  --color-borde: #3a424d;
+  --color-sobre-primario: #12151a;
+  --color-foco: #7cc4ff;
+  --sombra: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.35);
+}
+
+/* Parte B3 · Variante de alto contraste WCAG AAA (solo variables) */
+:root[data-tema="alto-contraste"] {
+  --color-primario: #7a0016;
+  --color-primario-hover: #52000f;
+  --color-fondo: #ffffff;
+  --color-superficie: #ffffff;
+  --color-texto: #000000;
+  --color-texto-suave: #1a1a1a;
+  --color-borde: #000000;
+  --color-sobre-primario: #ffffff;
+  --color-foco: #0038a8;
+  --sombra: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: calc(var(--espacio) * 1.5) var(--espacio);
+}
+
+h1 {
+  margin: 0 0 calc(var(--espacio) * 0.5);
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: calc(var(--espacio) * 1.5) 0 var(--espacio);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+h3 {
+  margin: 0 0 calc(var(--espacio) * 0.5);
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0 0 var(--espacio);
+}
+
+.texto-suave {
+  color: var(--color-texto-suave);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 0.1875rem solid var(--color-foco);
+  outline-offset: 0.125rem;
+}
+
+footer {
+  background-color: var(--color-superficie);
+  border-top: 0.0625rem solid var(--color-borde);
+  padding: var(--espacio);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-texto-suave);
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ===== 2. Encabezado y menú ===== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio);
+  padding: var(--espacio);
+  background-color: var(--color-superficie);
+  border-bottom: 0.125rem solid var(--color-primario);
+}
+
+.marca {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  letter-spacing: -0.01em;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--espacio) * 0.75);
+}
+
+nav a {
+  color: var(--color-texto);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: calc(var(--espacio) * 0.375) calc(var(--espacio) * 0.625);
+  border-radius: var(--radio);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover {
+  background-color: var(--color-fondo);
+  color: var(--color-primario);
+}
+
+nav a[aria-current="page"] {
+  color: var(--color-primario);
+  border-bottom: 0.125rem solid var(--color-primario);
+  border-radius: var(--radio) var(--radio) 0 0;
+}
+
+/* ===== 3. Tarjetas de aulas ===== */
+.aulas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--espacio) * 0.5);
+  padding: calc(var(--espacio) * 1.25);
+  background-color: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta p {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+.tarjeta .boton {
+  margin-top: calc(var(--espacio) * 0.75);
+  align-self: flex-start;
+}
+
+.boton {
+  display: inline-block;
+  padding: calc(var(--espacio) * 0.625) calc(var(--espacio) * 1.125);
+  background-color: var(--color-primario);
+  color: var(--color-sobre-primario);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  border: 0.0625rem solid var(--color-primario);
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.boton:hover {
+  background-color: var(--color-primario-hover);
+  border-color: var(--color-primario-hover);
+}
+
+/* ===== 4. Formulario ===== */
+.formulario {
+  width: 100%;
+  max-width: 30rem;
+  padding: calc(var(--espacio) * 1.5);
+  background-color: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.formulario p {
+  margin: 0 0 var(--espacio);
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: calc(var(--espacio) * 0.375);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-texto);
+}
+
+.formulario input,
+.formulario select {
+  width: 100%;
+  padding: calc(var(--espacio) * 0.625) calc(var(--espacio) * 0.75);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.formulario .boton {
+  width: 100%;
+  margin-top: calc(var(--espacio) * 0.5);
+  text-align: center;
+}
+
+.enlace-secundario {
+  margin-top: var(--espacio);
+  font-size: 0.9375rem;
+  color: var(--color-texto-suave);
+}
+
+.enlace-secundario a {
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+/* ===== 5. Responsive ===== */
+@media (min-width: 768px) {
+  header {
+    padding: var(--espacio) calc(var(--espacio) * 2);
+  }
+
+  nav {
+    gap: var(--espacio);
+  }
+
+  main {
+    padding: calc(var(--espacio) * 2);
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .aulas {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: calc(var(--espacio) * 1.25);
+  }
+
+  .formulario {
+    padding: calc(var(--espacio) * 2);
+  }
+}
