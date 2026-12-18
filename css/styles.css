@@ -146,5 +146,40 @@ nav a:hover {
 }
 
 /* ===== 4. Formulario ===== */
+.formulario {
+  width: min(100%, 38rem);
+  padding: 1.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.formulario p {
+  margin: 0 0 1.25rem;
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.formulario input,
+.formulario select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 0.4rem;
+  color: var(--color-texto);
+  font: inherit;
+  background: #ffffff;
+}
+
+:where(a, button, input, select):focus-visible {
+  outline: 0.2rem solid var(--color-foco);
+  outline-offset: 0.2rem;
+}
 
 /* ===== 5. Responsive ===== */
