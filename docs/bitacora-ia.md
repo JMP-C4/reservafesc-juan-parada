@@ -63,3 +63,8 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué se preguntó:** Cómo completar la documentación sin inventar el enlace de Figma, aprobaciones de terceros o fusiones en `main`.
 - **Qué sirvió:** Buscar el enlace en archivos, historial, issues y Project; registrar las validaciones y renders reales; y dejar explícitos los pasos que requieren otro integrante.
 - **Qué se corrigió o verificó:** No se encontró un enlace de Figma verificable. Los PR quedaron preparados para revisión ajena y no se aprobaron ni fusionaron desde la cuenta autora.
+
+## Laboratorio 3 · CSS y responsive
+- **Qué se preguntó:** Cómo crear `css/styles.css` para `index.html` y `reserva.html` cumpliendo la rúbrica del Día 3 (variables, Flexbox, Grid, mobile-first).
+- **Qué sirvió:** La estructura de variables en `:root`, el menú con Flexbox, las tarjetas con `grid` `auto-fit`/`minmax` y la media query de 768 px.
+- **Qué se corrigió o verificó:** La IA no pudo abrir el archivo de Figma (es privado) y su primera versión usó colores inventados que no se parecían al mockup; se corrigió enviándole capturas del Figma (claro, oscuro y celular) y rehaciendo el CSS a partir de ellas. También dibujó mal los tres "puestos" de la ilustración de las tarjetas (salían como una barra) y se corrigió. Al probar a 250 px se encontró desplazamiento horizontal y se corrigió con `minmax(min(13rem, 100%), 1fr)`. Además, las primeras capturas en navegador sin interfaz parecían cortadas a 390 px, pero eso venía de la herramienta (la ventana no puede ser más angosta de unos 500 px), no del CSS; se verificó cargando la página en iframes de ancho fijo.
