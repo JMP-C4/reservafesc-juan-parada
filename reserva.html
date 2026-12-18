@@ -6,6 +6,8 @@
   <title>ReservaFESC · Nueva reserva</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/tema.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/reserva.js" defer></script>
 </head>
 <body>
   <div class="app">
@@ -72,17 +74,20 @@
             </div>
           </div>
 
-          <form class="formulario" action="/reservas" method="post">
+          <!-- novalidate: la validación la hace js/reserva.js con mensajes propios -->
+          <form class="formulario" id="form-reserva" action="/reservas" method="post" novalidate>
             <label class="formulario__etiqueta" for="aula">Aula</label>
             <select class="formulario__campo" id="aula" name="aula" required aria-describedby="aula-ayuda">
-              <option value="nube">Aula Nube</option>
-              <option value="olivo">Aula Olivo</option>
-              <option value="horizonte">Aula Horizonte</option>
+              <option value="">Selecciona un aula</option>
+              <!-- El resto de opciones las agrega js/reserva.js desde js/datos.js -->
             </select>
-            <p class="formulario__ayuda" id="aula-ayuda">Capacidad: 12 personas · Aula colaborativa</p>
+            <p class="formulario__ayuda" id="aula-ayuda">Elige un aula para ver su capacidad.</p>
 
             <label class="formulario__etiqueta" for="fecha">Fecha</label>
             <input class="formulario__campo" type="date" id="fecha" name="fecha" value="2026-05-18" required>
+
+            <label class="formulario__etiqueta" for="personas">Número de personas</label>
+            <input class="formulario__campo" type="number" id="personas" name="personas" min="1" step="1" inputmode="numeric" placeholder="Ej.: 10" required aria-describedby="aula-ayuda">
 
             <fieldset class="formulario__grupo">
               <legend class="formulario__etiqueta">Franja horaria</legend>
@@ -103,6 +108,8 @@
               <p class="formulario__ayuda">Las franjas mostradas están disponibles.</p>
             </fieldset>
 
+            <div class="mensaje" id="mensaje-reserva" role="status" aria-live="polite" hidden></div>
+
             <div class="formulario__pie">
               <p class="formulario__ayuda">Podrás revisar los detalles antes de confirmar.</p>
               <button class="boton" type="submit">Reservar →</button>
@@ -119,15 +126,19 @@
             <dl class="resumen">
               <div>
                 <dt>Aula</dt>
-                <dd>Aula Nube</dd>
+                <dd id="resumen-aula">Sin elegir</dd>
               </div>
               <div>
                 <dt>Fecha</dt>
-                <dd>Lunes, 18 de mayo de 2026</dd>
+                <dd id="resumen-fecha">Lunes, 18 de mayo de 2026</dd>
               </div>
               <div>
                 <dt>Horario</dt>
-                <dd>10:00 – 11:00</dd>
+                <dd id="resumen-horario">10:00 – 11:00</dd>
+              </div>
+              <div>
+                <dt>Personas</dt>
+                <dd id="resumen-personas">Sin indicar</dd>
               </div>
             </dl>
             <p class="estado">Disponible para reservar</p>
