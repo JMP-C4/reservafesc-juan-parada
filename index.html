@@ -6,6 +6,8 @@
   <title>ReservaFESC · Aulas</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/tema.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/listado.js" defer></script>
 </head>
 <body>
   <div class="app">
@@ -79,49 +81,17 @@
       <section aria-labelledby="titulo-aulas">
         <div class="seccion-cabecera">
           <h2 id="titulo-aulas">Aulas disponibles</h2>
-          <p class="texto-suave">3 espacios para ti</p>
+          <p class="texto-suave">Escribe para filtrar</p>
         </div>
 
-        <div class="tarjetas">
-          <article class="tarjeta">
-            <div class="tarjeta__imagen" aria-hidden="true"><span class="tarjeta__numero">01</span></div>
-            <div class="tarjeta__cuerpo">
-              <span class="etiqueta">Colaborativa</span>
-              <h3 class="tarjeta__titulo">Aula Nube</h3>
-              <p class="tarjeta__dato">Hasta 12 personas</p>
-              <div class="tarjeta__acciones">
-                <a class="enlace-flecha" href="#">Ver detalles</a>
-                <a class="boton boton--pequeno" href="reserva.html">Reservar →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta__imagen tarjeta__imagen--olivo" aria-hidden="true"><span class="tarjeta__numero">02</span></div>
-            <div class="tarjeta__cuerpo">
-              <span class="etiqueta">Versátil</span>
-              <h3 class="tarjeta__titulo">Aula Olivo</h3>
-              <p class="tarjeta__dato">Hasta 24 personas</p>
-              <div class="tarjeta__acciones">
-                <a class="enlace-flecha" href="#">Ver detalles</a>
-                <a class="boton boton--pequeno" href="reserva.html">Reservar →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="tarjeta">
-            <div class="tarjeta__imagen tarjeta__imagen--horizonte" aria-hidden="true"><span class="tarjeta__numero">03</span></div>
-            <div class="tarjeta__cuerpo">
-              <span class="etiqueta">Amplia</span>
-              <h3 class="tarjeta__titulo">Aula Horizonte</h3>
-              <p class="tarjeta__dato">Hasta 40 personas</p>
-              <div class="tarjeta__acciones">
-                <a class="enlace-flecha" href="#">Ver detalles</a>
-                <a class="boton boton--pequeno" href="reserva.html">Reservar →</a>
-              </div>
-            </div>
-          </article>
+        <div class="buscador">
+          <label class="buscador__etiqueta" for="buscar-aula">Buscar aula por nombre</label>
+          <input class="buscador__campo" type="search" id="buscar-aula" placeholder="Ej.: Nube, B2, auditorio" autocomplete="off">
         </div>
+
+        <!-- Las tarjetas las crea js/listado.js a partir de js/datos.js -->
+        <div class="tarjetas" id="lista-aulas"></div>
+        <p class="sin-resultados" id="sin-resultados" role="status" hidden></p>
       </section>
 
       <div class="pie-listado">
