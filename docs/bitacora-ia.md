@@ -63,3 +63,32 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué se preguntó:** Cómo completar la documentación sin inventar el enlace de Figma, aprobaciones de terceros o fusiones en `main`.
 - **Qué sirvió:** Buscar el enlace en archivos, historial, issues y Project; registrar las validaciones y renders reales; y dejar explícitos los pasos que requieren otro integrante.
 - **Qué se corrigió o verificó:** No se encontró un enlace de Figma verificable. Los PR quedaron preparados para revisión ajena y no se aprobaron ni fusionaron desde la cuenta autora.
+
+# Día 3 · CSS moderno y diseño responsive
+
+## Lo que aprendí
+
+- Organizar `css/styles.css` en cinco secciones claras con variables en `:root` permite mantener una sola fuente de verdad para colores y espacios, e incluso crear temas completos (claro, oscuro y alto contraste) sin duplicar reglas de layout.
+- Combinar Flexbox en la navegación (una sola dimensión) con CSS Grid `repeat(auto-fit, minmax(15rem, 1fr))` en `.aulas` (dos dimensiones) resuelve el diseño mobile-first con una sola media query a `768 px`.
+- Usar `rem` y `:focus-visible` mejora la accesibilidad y la legibilidad en distintos tamaños de pantalla.
+
+## Lo que no entendí (preguntas concretas)
+
+- Cuando el equipo publique el mockup oficial de Figma, ¿conviene mantener los mismos tokens de `:root` o separar tokens semánticos de superficie y bordes por componente?
+- En pantallas de `768 px` exactos, `minmax(15rem, 1fr)` acomoda 2 tarjetas arriba y 1 abajo; ¿en el Sprint 1 preferimos dejarlo así o ajustar el mínimo a `13.5rem` para mostrar 3 columnas desde tableta?
+
+## Mi uso de la IA
+
+1. **Prompt 1 (estructura CSS y login):** "Organiza `css/styles.css` en las cinco secciones de la guía D3 con variables en `:root`, variantes de tema para B3 y crea `login.html` para HU2 sin usar `!important` ni estilos en línea."
+   - **Qué sirvió:** Base mobile-first consistente, `box-sizing: border-box`, foco visible y formulario accesible en `login.html`.
+   - **Qué se corrigió o verificó:** Se ejecutó auditoría estática para confirmar cero apariciones de `!important` y `style="`.
+2. **Prompt 2 (verificación de contraste WCAG):** "Calcula la relación de contraste real de los tres temas definidos en `css/styles.css` y verifica cuáles cumplen AA y AAA."
+   - **Caso donde el primer resultado fue incompleto y cómo se verificó:** En el borrador inicial del tema oscuro, `--color-primario` era `#e54861` sobre `#1c2128`. Al ejecutar el cálculo matemático WCAG en Python, arrojó **`4.19:1`** (no cumplía AA para texto normal de `4.5:1`). Se corrigió a `#ff6b81`, alcanzando **`5.91:1`** (AA) sobre superficie y **`6.68:1`** dentro de `.boton`.
+3. **Prompt 3 (pruebas visuales responsive):** "Captura pantallas en Firefox headless a 390, 540, 768 y 1280 px para `index.html`, `reserva.html`, `login.html` y los temas de B3."
+   - **Qué sirvió:** Comprobar visualmente el ajuste del encabezado en `390 px`, la grilla de tarjetas en `540/768/1280 px` y los tres temas con variables.
+   - **Qué se corrigió o verificó:** Se revisaron las capturas reales para confirmar ausencia de texto cortado o desplazamiento horizontal.
+
+## Bloqueos
+
+- El enlace de Figma todavía no está registrado en el repositorio ni en el tablero; se usó la paleta base de ejemplo de la guía.
+- Por regla del equipo, el PR debe ser revisado y fusionado por otro integrante (sin autofusión).
