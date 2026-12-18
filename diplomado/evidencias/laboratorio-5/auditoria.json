@@ -1,0 +1,45 @@
+{
+  "fechaLocal": "2026-12-18",
+  "zonaHoraria": "America/Bogota",
+  "repositorio": "JMP-C4/reservafesc-juan-parada",
+  "rama": "feature/laboratorio-5",
+  "base": {
+    "rama": "feature/laboratorio-4",
+    "commit": "27f2848d9b1f94b482bfe874ff243f7d061a1e2a",
+    "pullRequest": 25,
+    "estado": "OPEN",
+    "revisiones": 0
+  },
+  "implementacion": {
+    "commit": "b48ceefb3c92c97a078ec9b25a8a74112278702e",
+    "pullRequest": 26,
+    "basePullRequest": "feature/laboratorio-4",
+    "estado": "OPEN",
+    "fusionable": true,
+    "revisorSolicitado": "JMP-C4"
+  },
+  "entorno": {
+    "nodeInteractivo": "v24.16.0",
+    "nodeNpm": "v22.20.0",
+    "requisito": "20.19 o superior, o 22",
+    "compatible": true
+  },
+  "verificacion": {
+    "lint": "APROBADO",
+    "pruebasUnitarias": "3 de 3",
+    "build": "APROBADO",
+    "navegadorReact": "5 de 5",
+    "navegadorSitioDia4": "7 de 7",
+    "erroresConsolaReact": 0,
+    "desbordamientosReact": 0
+  },
+  "project": {
+    "numero": 1,
+    "item": "PVTI_lAHODWZb7c4BvhzlzhSwBF8",
+    "estado": "under review"
+  },
+  "publicacion": {
+    "realizada": false,
+    "motivo": "PR 25 y PR 26 requieren revision y fusion externas antes de habilitar GitHub Pages"
+  }
+}
