@@ -92,3 +92,31 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 
 - El enlace de Figma todavía no está registrado en el repositorio ni en el tablero; se usó la paleta base de ejemplo de la guía.
 - Por regla del equipo, el PR debe ser revisado y fusionado por otro integrante (sin autofusión).
+
+# Día 4 · JavaScript y el DOM
+
+## Lo que aprendí
+
+- Separar `datos.js`, `app.js`, `filtro.js` y `reserva.js` con `defer` evita errores de carga del DOM y permite reutilizar `mostrar(listaDeAulas)` tanto en la carga inicial como en cada filtro.
+- Usar `createElement` y `textContent` en lugar de `innerHTML` previene inyección de HTML y mantiene el código seguro y legible.
+- Combinar dos filtros en una sola función `aplicarFiltros()` evita duplicar lógica y garantiza que el contador singular/plural y el mensaje `"Sin resultados..."` se actualicen incluso al borrar los filtros.
+
+## Lo que no entendí (preguntas concretas)
+
+- Cuando pasemos a React en el Día 5, ¿cómo reemplazaremos `mostrar(listaDeAulas)` y los `addEventListener` por estado (`useState`) y renderizado declarativo?
+- ¿En qué momento conviene conectar `reserva.html` con el botón `"Reservar"` de cada tarjeta para preseleccionar automáticamente el aula elegida mediante parámetros de URL (`?aula=A103`)?
+
+## Mi uso de la IA
+
+1. **Prompt 1 (separación modular y DOM):** "Implementa `js/datos.js`, `js/app.js`, `js/filtro.js` y `js/reserva.js` siguiendo la guía D4, combinando filtro por nombre y capacidad mínima (Parte A) y agregando un contador singular/plural (Parte B3), sin `innerHTML` ni `==`."
+   - **Qué sirvió:** Estructura modular limpia, validaciones de campos vacíos y límites exactos de capacidad.
+   - **Qué se corrigió o verificó:** Se ejecutó auditoría estática para confirmar cero `innerHTML`, cero `==` y cero `var`.
+2. **Prompt 2 (batería automatizada en Node.js):** "Crea una prueba en Node.js con `vm` para verificar los 22 casos de listado, filtros combinados, borrado de filtros y validación del formulario."
+   - **Caso donde el primer resultado fue incompleto y cómo se verificó:** En la primera corrida del mock de prueba fallaron los casos de filtro porque el objeto simulado del DOM no vaciaba `children` cuando el código asignaba `contenedor.textContent = ""`. Se corrigió el setter `textContent` del mock y se volvió a ejecutar logrando **22/22 PASS**, además de comprobar visualmente en Firefox headless.
+3. **Prompt 3 (capturas reales de estados interactivos):** "Renderiza en Firefox headless el listado inicial, el filtro con 3 aulas, el caso singular de 1 aula, el estado sin resultados y los tres mensajes del formulario."
+   - **Qué sirvió:** Evidencia visual real de cada estado pedido por la guía y la rúbrica D4_07.
+   - **Qué se corrigió o verificó:** Se revisaron las capturas reales para confirmar estilos de error/éxito y contraste legible.
+
+## Bloqueos
+
+- El PR de Día 4 depende de la revisión y fusión previa del PR de Día 3 por parte de otro integrante del equipo.
