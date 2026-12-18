@@ -183,3 +183,13 @@ nav a:hover {
 }
 
 /* ===== 5. Responsive ===== */
+@media (min-width: 48rem) {
+  header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .aulas {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+}
