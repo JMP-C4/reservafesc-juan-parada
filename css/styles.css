@@ -24,6 +24,8 @@
   --color-destacado-circulo: #c4e0cf;
   --color-exito: #2f8a5b;            /* punto "Disponible" */
   --color-foco: #2f8a5b;
+  --color-error: #b3261e;            /* mensajes de validación */
+  --color-error-fondo: #fbeceb;
 
   /* Fondos ilustrados de las tarjetas */
   --aula-nube: #b9d8c8;
@@ -73,6 +75,8 @@
   --color-destacado-circulo: #46685a;
   --color-exito: #7fd1a5;
   --color-foco: #a6dcbf;
+  --color-error: #f4b8b3;
+  --color-error-fondo: #3d2a28;
 
   --aula-nube: #4b6a57;
   --aula-olivo: #5c6146;
@@ -816,6 +820,83 @@ select:focus-visible {
 
 .pie-movil a {
   text-decoration: none;
+}
+
+/* ---------- 10b. Interacción con JavaScript (Lab 4) ---------- */
+/* Buscador de aulas */
+.buscador {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  margin-bottom: var(--espacio-md);
+}
+
+.buscador__etiqueta {
+  font-size: var(--texto-xs);
+  font-weight: 600;
+}
+
+.buscador__campo {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.625rem var(--espacio-md);
+  font: inherit;
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio-pildora);
+}
+
+.buscador__campo:focus-visible,
+.formulario__campo:focus-visible {
+  outline: 0.1875rem solid var(--color-foco);
+  outline-offset: 0.125rem;
+}
+
+/* Aviso cuando el filtro no encuentra aulas */
+.sin-resultados {
+  padding: var(--espacio-lg);
+  font-size: var(--texto-sm);
+  text-align: center;
+  color: var(--color-texto-suave);
+  background-color: var(--color-superficie);
+  border: 0.0625rem dashed var(--color-borde);
+  border-radius: var(--radio);
+}
+
+/* Campo marcado como inválido por js/reserva.js */
+.formulario__campo[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Mensaje del formulario: error o éxito */
+.mensaje {
+  margin-top: var(--espacio-md);
+  padding: var(--espacio-md);
+  font-size: var(--texto-sm);
+  border-radius: var(--radio-sm);
+  border-left: 0.25rem solid;
+}
+
+.mensaje ul {
+  margin: var(--espacio-xs) 0 0;
+  padding-left: var(--espacio-lg);
+}
+
+.mensaje__titulo {
+  font-weight: 600;
+}
+
+.mensaje--error {
+  color: var(--color-error);
+  background-color: var(--color-error-fondo);
+}
+
+.mensaje--exito {
+  color: var(--color-texto);
+  background-color: var(--color-suave);
+  border-left-color: var(--color-primario);
 }
 
 /* ---------- 11. Tablet y escritorio (768px en adelante) ---------- */
