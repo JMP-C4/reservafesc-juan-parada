@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReservaFESC · Ingresar</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header>
+      <p class="marca">ReservaFESC</p>
+      <nav aria-label="Navegación principal">
+        <a href="index.html">Aulas</a>
+        <a href="reserva.html">Reservar</a>
+        <a href="login.html" aria-current="page">Ingresar</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Ingresar</h1>
+      <form class="formulario" action="/sesiones" method="post">
+        <p>
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" name="correo" autocomplete="email" required>
+        </p>
+
+        <p>
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" name="contrasena" autocomplete="current-password" required>
+        </p>
+
+        <button class="boton" type="submit">Ingresar</button>
+      </form>
+    </main>
+
+    <footer>
+      <p>Contacto: reservas@ejemplo.com</p>
+    </footer>
+  </body>
+</html>
