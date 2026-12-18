@@ -1,0 +1,86 @@
+{
+  "ejecutadoEn": "2026-12-18T12:55:41.185Z",
+  "url": "http://127.0.0.1:4173",
+  "navegador": "Chromium mediante Playwright",
+  "resultados": [
+    {
+      "nombre": "react-1280-inicial",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "anchoDocumento": 1280,
+      "sinDesbordamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "tarjetas": 5,
+      "estado": "5 aulas"
+    },
+    {
+      "nombre": "react-1280-b2",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "anchoDocumento": 1280,
+      "sinDesbordamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "tarjetas": 1,
+      "aulas": [
+        "Aula B201"
+      ],
+      "estado": "1 aula"
+    },
+    {
+      "nombre": "react-1280-uno",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "anchoDocumento": 1280,
+      "sinDesbordamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "tarjetas": 3,
+      "aulas": [
+        "Aula A103",
+        "Aula B201",
+        "Aula D110"
+      ],
+      "estado": "3 aulas"
+    },
+    {
+      "nombre": "react-390-sin-resultados",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "anchoDocumento": 390,
+      "sinDesbordamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "tarjetas": 0,
+      "estado": "No hay aulas que coincidan.",
+      "columnas": "358px"
+    },
+    {
+      "nombre": "react-390-inicial",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "anchoDocumento": 390,
+      "sinDesbordamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "tarjetas": 5,
+      "estado": "5 aulas",
+      "columnas": "358px"
+    }
+  ],
+  "resumen": {
+    "escenarios": 5,
+    "fallos": 0
+  }
+}
