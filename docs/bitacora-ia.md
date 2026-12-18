@@ -45,6 +45,14 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué se verificó:** Los HTML ya estaban fusionados en `main`; la hoja CSS carga; no hay desplazamiento horizontal a 390, 768 ni 1280 px; el foco por teclado es visible; los HTML no presentan errores en `html-validate`.
 - **Límites respetados:** No se inventó un enlace de Figma, no se aprobaron ni fusionaron PR propios y el Project no se marcó como Done mientras falta revisión externa.
 
+## Laboratorio 4 - JavaScript y DOM
+
+- **Qué se pidió:** Implementar el Laboratorio 4 completo sobre la cabeza verificable del PR #20, sin alterar `main` ni simular revisiones externas.
+- **Qué aportó la IA:** Separó datos/listado, filtros y validación en ramas dependientes; integró las mismas modificaciones en `feature/laboratorio-4`; preparó pruebas funcionales reproducibles y consolidó evidencias.
+- **Qué se verificó:** Cinco tarjetas dinámicas; filtro por nombre y capacidad; estado sin resultados; reservas válida, sin cupo y en aula ocupada; preselección desde tarjeta; responsive real a 390 y 1280 px; cero errores de consola y de página.
+- **Corrección durante las pruebas:** La primera versión del arnés usó una opción incorrecta de viewport y dos campos homónimos. Se corrigió antes de aceptar resultados y se repitieron los siete escenarios con viewport móvil real.
+- **Límites respetados:** No se modificó `main`, no se aprobaron ni fusionaron PR propios, no se inventaron aprobaciones ni evidencia de Figma y el Project quedó bajo revisión.
+
 # Laboratorio 2
 
 ## Interpretación y auditoría inicial
