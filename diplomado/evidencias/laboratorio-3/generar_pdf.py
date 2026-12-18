@@ -118,7 +118,7 @@ rows = [[p("Rol", "Small"), p("Rama", "Small"), p("PR", "Small"), p("Estado", "S
         [p("Tarjetas"), p("feature/css-tarjetas"), p("#17"), p("Apilado sobre base")],
         [p("Formulario"), p("feature/css-formulario"), p("#18"), p("Apilado sobre base")],
         [p("Responsive"), p("feature/css-responsive"), p("#19"), p("Apilado sobre base")],
-        [p("Integracion"), p("feature/laboratorio-3"), p("PR final"), p("Pendiente de aprobacion")]]
+        [p("Integracion"), p("feature/laboratorio-3"), p("#20"), p("Pendiente de aprobacion")]]
 table = Table(rows, colWidths=[1.25 * inch, 2.35 * inch, 0.65 * inch, 2.25 * inch], repeatRows=1)
 table.setStyle(TableStyle([
     ("BACKGROUND", (0, 0), (-1, 0), BURGUNDY),

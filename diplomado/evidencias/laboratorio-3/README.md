@@ -20,7 +20,7 @@ Fecha de ejecución: 17 de diciembre de 2026, zona horaria America/Bogota.
 | Tarjetas | `feature/css-tarjetas` | #17 | Abierto y apilado sobre la base |
 | Formulario | `feature/css-formulario` | #18 | Abierto y apilado sobre la base |
 | Responsive | `feature/css-responsive` | #19 | Abierto y apilado sobre la base |
-| Integración, login y evidencias | `feature/laboratorio-3` | pendiente al redactar este archivo | Requiere revisión ajena |
+| Integración, login y evidencias | `feature/laboratorio-3` | #20 | Abierto, revisión solicitada a `JMP-C4` |
 
 Ningún PR fue aprobado ni fusionado por su propia autora. La rama de integración permite verificar el resultado combinado sin alterar `main`.
 
