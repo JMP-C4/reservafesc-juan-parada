@@ -26,6 +26,6 @@ Evidencia producida a partir de la cabeza exacta `b27a02a` del PR #20. La implem
 - PR #21: base y listado dinámico.
 - PR #22: filtros por nombre y capacidad.
 - PR #23: validación de reserva.
-- PR final del Laboratorio 4: se registra al cerrar la integración.
+- PR #25: integración final del Laboratorio 4, con base en `feature/laboratorio-3`.
 
 Ningún PR propio fue aprobado o fusionado por la cuenta autora. El Project se mantiene en “under review” mientras falta la revisión ajena.

@@ -92,7 +92,7 @@ story = [
         [p("Base y listado"), p("feature/js-listado - PR #21"), p("Datos compartidos y cinco tarjetas dinámicas")],
         [p("Filtros"), p("feature/js-filtro - PR #22"), p("Nombre, capacidad mínima y sin resultados")],
         [p("Validación"), p("feature/js-validacion - PR #23"), p("Ocupación, capacidad y confirmación")],
-        [p("Integración"), p("feature/laboratorio-4"), p("Suite, evidencias, fuentes y PDF")],
+        [p("Integración"), p("feature/laboratorio-4 - PR #25"), p("Suite, evidencias, fuentes y PDF")],
     ], colWidths=[4.1*cm, 5.4*cm, 7.1*cm], repeatRows=1, style=TableStyle([
         ("BACKGROUND", (0,0), (-1,0), ROJO),
         ("TEXTCOLOR", (0,0), (-1,0), colors.white),
