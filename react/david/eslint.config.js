@@ -7,7 +7,7 @@ export default [
   { ignores: ["dist"] },
   js.configs.recommended,
   {
-    files: ["**/*.{js,jsx}"],
+    files: ["**/*.{js,jsx,mjs}"],
     plugins: {
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
