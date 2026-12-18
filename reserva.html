@@ -1,53 +1,151 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReservaFESC · Reservar un aula</title>
-  </head>
-  <body>
-    <header>
-      <p>ReservaFESC</p>
-      <nav aria-label="Navegación principal">
-        <a href="index.html">Aulas</a>
-        <a href="reserva.html">Reservar</a>
-        <a href="login.html">Ingresar</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReservaFESC · Nueva reserva</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/tema.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <a class="marca" href="index.html">
+        <span class="marca__icono" aria-hidden="true">a</span>
+        <span class="marca__texto">aula <small>Espacios</small></span>
+      </a>
+
+      <nav class="menu" aria-label="Menú principal">
+        <p class="menu__titulo sobretitulo">Menú principal</p>
+        <ul class="menu__lista">
+          <li><a class="menu__enlace menu__enlace--activo" href="index.html"><span class="menu__icono" aria-hidden="true">▦</span>Explorar aulas</a></li>
+          <li><a class="menu__enlace" href="#"><span class="menu__icono" aria-hidden="true">▣</span>Mis reservas</a></li>
+          <li><a class="menu__enlace" href="#"><span class="menu__icono" aria-hidden="true">◷</span>Disponibilidad</a></li>
+        </ul>
       </nav>
-    </header>
 
-    <main>
-      <h1>Reservar un aula</h1>
+      <div class="lateral__cuenta">
+        <p class="menu__titulo sobretitulo">Cuenta</p>
+        <a class="menu__enlace" href="#"><span class="menu__icono" aria-hidden="true">⚙</span>Configuración</a>
+      </div>
 
-      <form action="/reservas" method="post">
-        <p>
-          <label for="aula">Aula</label>
-          <select id="aula" name="aula">
-            <option value="A103">A103</option>
-            <option value="B201">B201</option>
-            <option value="C305">C305</option>
-          </select>
-        </p>
+      <div class="usuario">
+        <span class="avatar" aria-hidden="true">LM</span>
+        <div>
+          <p class="usuario__nombre">Laura Martín</p>
+          <p class="usuario__rol">Estudiante</p>
+        </div>
+      </div>
+    </aside>
 
-        <p>
-          <label for="fecha">Fecha</label>
-          <input type="date" id="fecha" name="fecha" required>
-        </p>
+    <main class="principal">
+      <div class="barra-superior">
+        <nav class="migas sobretitulo" aria-label="Ruta">
+          <a href="index.html">Espacios</a> / <span aria-current="page">Nueva reserva</span>
+        </nav>
+        <div class="barra-superior__acciones">
+          <div class="tema" role="group" aria-label="Tema de color">
+            <button class="tema__opcion" type="button" data-tema-opcion="claro" aria-pressed="true">☀ Claro</button>
+            <button class="tema__opcion" type="button" data-tema-opcion="oscuro" aria-pressed="false">☾ Oscuro</button>
+          </div>
+          <a class="boton-contorno" href="#">? Centro de ayuda</a>
+        </div>
+      </div>
 
-        <p>
-          <label for="franja">Franja</label>
-          <select id="franja" name="franja">
-            <option value="manana">Mañana (6:00 a. m. a 12:00 m.)</option>
-            <option value="tarde">Tarde (12:00 m. a 6:00 p. m.)</option>
-            <option value="noche">Noche (6:00 p. m. a 10:00 p. m.)</option>
-          </select>
-        </p>
+      <header class="titulo-pagina">
+        <div class="titulo-pagina__texto">
+          <h1>Nueva reserva</h1>
+          <p class="texto-suave">Elige los detalles de tu reserva. Es rápido y sencillo.</p>
+        </div>
+        <ol class="pasos" aria-label="Pasos de la reserva">
+          <li class="pasos__item pasos__item--activo" aria-current="step"><span class="pasos__numero">1</span>Detalles</li>
+          <li class="pasos__item"><span class="pasos__numero">2</span>Confirmación</li>
+        </ol>
+      </header>
 
-        <button type="submit">Reservar</button>
-      </form>
+      <div class="reserva">
+        <section class="panel reserva__formulario" aria-labelledby="titulo-datos">
+          <div class="panel__cabecera">
+            <div>
+              <h2 id="titulo-datos">Datos de la reserva</h2>
+              <p class="texto-suave">Completa los campos para continuar.</p>
+            </div>
+          </div>
+
+          <form class="formulario" action="/reservas" method="post">
+            <label class="formulario__etiqueta" for="aula">Aula</label>
+            <select class="formulario__campo" id="aula" name="aula" required aria-describedby="aula-ayuda">
+              <option value="nube">Aula Nube</option>
+              <option value="olivo">Aula Olivo</option>
+              <option value="horizonte">Aula Horizonte</option>
+            </select>
+            <p class="formulario__ayuda" id="aula-ayuda">Capacidad: 12 personas · Aula colaborativa</p>
+
+            <label class="formulario__etiqueta" for="fecha">Fecha</label>
+            <input class="formulario__campo" type="date" id="fecha" name="fecha" value="2026-05-18" required>
+
+            <fieldset class="formulario__grupo">
+              <legend class="formulario__etiqueta">Franja horaria</legend>
+              <div class="franjas">
+                <label>
+                  <input class="franja__input" type="radio" name="franja" value="09:00-10:00" required>
+                  <span class="franja__texto">09:00 – 10:00</span>
+                </label>
+                <label>
+                  <input class="franja__input" type="radio" name="franja" value="10:00-11:00" checked>
+                  <span class="franja__texto">10:00 – 11:00</span>
+                </label>
+                <label>
+                  <input class="franja__input" type="radio" name="franja" value="11:00-12:00">
+                  <span class="franja__texto">11:00 – 12:00</span>
+                </label>
+              </div>
+              <p class="formulario__ayuda">Las franjas mostradas están disponibles.</p>
+            </fieldset>
+
+            <div class="formulario__pie">
+              <p class="formulario__ayuda">Podrás revisar los detalles antes de confirmar.</p>
+              <button class="boton" type="submit">Reservar →</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="reserva__lateral">
+          <section class="panel" aria-labelledby="titulo-resumen">
+            <div class="panel__cabecera">
+              <h2 id="titulo-resumen">Tu reserva</h2>
+              <span class="etiqueta">Resumen</span>
+            </div>
+            <dl class="resumen">
+              <div>
+                <dt>Aula</dt>
+                <dd>Aula Nube</dd>
+              </div>
+              <div>
+                <dt>Fecha</dt>
+                <dd>Lunes, 18 de mayo de 2026</dd>
+              </div>
+              <div>
+                <dt>Horario</dt>
+                <dd>10:00 – 11:00</dd>
+              </div>
+            </dl>
+            <p class="estado">Disponible para reservar</p>
+          </section>
+
+          <section class="panel panel--ayuda" aria-labelledby="titulo-ayuda">
+            <h2 id="titulo-ayuda">¿Necesitas ayuda?</h2>
+            <p>Estamos aquí para ayudarte a encontrar el espacio adecuado.</p>
+            <a class="enlace-flecha" href="#">Contactar con soporte ↗</a>
+          </section>
+        </div>
+      </div>
     </main>
 
-    <footer>
-      <p>Contacto: reservas@ejemplo.com</p>
+    <footer class="pie-movil">
+      <p><a href="#">Configuración</a> · <a href="#">Centro de ayuda</a></p>
+      <p>Laura Martín · Estudiante</p>
     </footer>
-  </body>
+  </div>
+</body>
 </html>

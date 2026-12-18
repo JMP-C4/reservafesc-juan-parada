@@ -1,49 +1,139 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReservaFESC · Aulas</title>
-  </head>
-  <body>
-    <header>
-      <p>ReservaFESC</p>
-      <nav aria-label="Navegación principal">
-        <a href="index.html">Aulas</a>
-        <a href="reserva.html">Reservar</a>
-        <a href="login.html">Ingresar</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReservaFESC · Aulas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/tema.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <a class="marca" href="index.html">
+        <span class="marca__icono" aria-hidden="true">a</span>
+        <span class="marca__texto">aula <small>Espacios</small></span>
+      </a>
+
+      <nav class="menu" aria-label="Menú principal">
+        <p class="menu__titulo sobretitulo">Menú principal</p>
+        <ul class="menu__lista">
+          <li><a class="menu__enlace menu__enlace--activo" href="index.html" aria-current="page"><span class="menu__icono" aria-hidden="true">▦</span>Explorar aulas</a></li>
+          <li><a class="menu__enlace" href="#"><span class="menu__icono" aria-hidden="true">▣</span>Mis reservas</a></li>
+          <li><a class="menu__enlace" href="#"><span class="menu__icono" aria-hidden="true">◷</span>Disponibilidad</a></li>
+        </ul>
       </nav>
-    </header>
 
-    <main>
-      <h1>Aulas disponibles</h1>
-      <p>Seleccione un aula para reservar.</p>
+      <div class="lateral__cuenta">
+        <p class="menu__titulo sobretitulo">Cuenta</p>
+        <a class="menu__enlace" href="#"><span class="menu__icono" aria-hidden="true">⚙</span>Configuración</a>
+      </div>
 
-      <section>
-        <h2>Listado de aulas</h2>
+      <div class="usuario">
+        <span class="avatar" aria-hidden="true">LM</span>
+        <div>
+          <p class="usuario__nombre">Laura Martín</p>
+          <p class="usuario__rol">Estudiante</p>
+        </div>
+      </div>
+    </aside>
 
-        <article>
-          <h3>Aula A103</h3>
-          <p>Capacidad: 30 puestos</p>
-          <a href="reserva.html">Reservar</a>
-        </article>
+    <main class="principal">
+      <div class="barra-superior">
+        <nav class="migas sobretitulo" aria-label="Ruta">
+          <a href="index.html">Espacios</a> / <span aria-current="page">Aulas</span>
+        </nav>
+        <div class="barra-superior__acciones">
+          <div class="tema" role="group" aria-label="Tema de color">
+            <button class="tema__opcion" type="button" data-tema-opcion="claro" aria-pressed="true">☀ Claro</button>
+            <button class="tema__opcion" type="button" data-tema-opcion="oscuro" aria-pressed="false">☾ Oscuro</button>
+          </div>
+          <a class="boton-contorno" href="#">? Centro de ayuda</a>
+        </div>
+      </div>
 
-        <article>
-          <h3>Aula B201</h3>
-          <p>Capacidad: 20 puestos</p>
-          <a href="reserva.html">Reservar</a>
-        </article>
+      <header class="titulo-pagina">
+        <div class="titulo-pagina__texto">
+          <h1>Encuentra tu espacio</h1>
+          <p class="texto-suave">El lugar ideal para aprender, colaborar y crear.</p>
+        </div>
+        <a class="boton" href="reserva.html">+ Nueva reserva</a>
+      </header>
 
-        <article>
-          <h3>Aula C305</h3>
-          <p>Capacidad: 45 puestos</p>
-          <a href="reserva.html">Reservar</a>
-        </article>
+      <section class="destacado" aria-labelledby="titulo-destacado">
+        <div class="destacado__texto">
+          <p class="sobretitulo">Tu próxima idea empieza aquí</p>
+          <h2 id="titulo-destacado">Espacios que se adaptan a ti</h2>
+          <p>Consulta las aulas disponibles y reserva en unos pasos.</p>
+        </div>
+        <div class="disponibilidad">
+          <div>
+            <p class="sobretitulo">Disponibilidad hoy</p>
+            <p class="disponibilidad__numero">8 aulas</p>
+            <p class="disponibilidad__nota">listas para reservar</p>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </div>
       </section>
+
+      <section aria-labelledby="titulo-aulas">
+        <div class="seccion-cabecera">
+          <h2 id="titulo-aulas">Aulas disponibles</h2>
+          <p class="texto-suave">3 espacios para ti</p>
+        </div>
+
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <div class="tarjeta__imagen" aria-hidden="true"><span class="tarjeta__numero">01</span></div>
+            <div class="tarjeta__cuerpo">
+              <span class="etiqueta">Colaborativa</span>
+              <h3 class="tarjeta__titulo">Aula Nube</h3>
+              <p class="tarjeta__dato">Hasta 12 personas</p>
+              <div class="tarjeta__acciones">
+                <a class="enlace-flecha" href="#">Ver detalles</a>
+                <a class="boton boton--pequeno" href="reserva.html">Reservar →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta__imagen tarjeta__imagen--olivo" aria-hidden="true"><span class="tarjeta__numero">02</span></div>
+            <div class="tarjeta__cuerpo">
+              <span class="etiqueta">Versátil</span>
+              <h3 class="tarjeta__titulo">Aula Olivo</h3>
+              <p class="tarjeta__dato">Hasta 24 personas</p>
+              <div class="tarjeta__acciones">
+                <a class="enlace-flecha" href="#">Ver detalles</a>
+                <a class="boton boton--pequeno" href="reserva.html">Reservar →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <div class="tarjeta__imagen tarjeta__imagen--horizonte" aria-hidden="true"><span class="tarjeta__numero">03</span></div>
+            <div class="tarjeta__cuerpo">
+              <span class="etiqueta">Amplia</span>
+              <h3 class="tarjeta__titulo">Aula Horizonte</h3>
+              <p class="tarjeta__dato">Hasta 40 personas</p>
+              <div class="tarjeta__acciones">
+                <a class="enlace-flecha" href="#">Ver detalles</a>
+                <a class="boton boton--pequeno" href="reserva.html">Reservar →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="pie-listado">
+        <p class="texto-suave">¿Necesitas otro tipo de espacio?</p>
+        <a class="enlace-flecha" href="#">Explorar todas las aulas →</a>
+      </div>
     </main>
 
-    <footer>
-      <p>Contacto: reservas@ejemplo.com</p>
+    <footer class="pie-movil">
+      <p><a href="#">Configuración</a> · <a href="#">Centro de ayuda</a></p>
+      <p>Laura Martín · Estudiante</p>
     </footer>
-  </body>
+  </div>
+</body>
 </html>
