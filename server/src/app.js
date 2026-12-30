@@ -6,7 +6,6 @@ import { config } from "./config.js";
 import { pool } from "./db/pool.js";
 import { registrarPeticiones } from "./middlewares/registro.js";
 import { manejarErrores, rutaNoEncontrada } from "./middlewares/errores.js";
-import { requiereSesion } from "./middlewares/sesion.js";
 import { rutasAulas } from "./rutas/aulas.rutas.js";
 import { rutasReservas } from "./rutas/reservas.rutas.js";
 import { rutasAutenticacion } from "./rutas/autenticacion.rutas.js";
@@ -42,7 +41,7 @@ export function crearApp() {
 
   app.get("/api/salud", (req, res) => res.json({ estado: "ok" }));
   app.get("/api/franjas", reservasControlador.franjas);
-  app.get("/api/sesion", requiereSesion, sesionActual);
+  app.get("/api/sesion", sesionActual);
   app.use("/api/aulas", rutasAulas);
   app.use("/api/reservas", rutasReservas);
   app.use("/api/usuarios", rutasUsuarios);

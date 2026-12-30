@@ -50,9 +50,12 @@ export async function volverDeGoogle(req, res) {
   }
 }
 
-// GET /api/sesion: datos del usuario que tiene la sesión abierta.
-export function sesionActual(req, res) {
-  const { id, correo, nombre, rol } = req.usuario;
+// GET /api/sesion: datos del usuario que tiene la sesión abierta, o null si no hay sesión.
+// Es pública para que el cliente pregunte "¿hay alguien?" al abrir sin provocar un 401.
+export async function sesionActual(req, res) {
+  const usuario = req.session?.usuarioId ? await usuariosDatos.buscarPorId(req.session.usuarioId) : null;
+  if (!usuario?.activo) return res.json(null);
+  const { id, correo, nombre, rol } = usuario;
   res.json({ id, correo, nombre, rol });
 }
 

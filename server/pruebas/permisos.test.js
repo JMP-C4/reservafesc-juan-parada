@@ -27,7 +27,7 @@ describe("Permisos", () => {
   }
 
   it("sin sesión todas las rutas protegidas responden 401", async () => {
-    for (const [metodo, ruta, cuerpo] of [["get", "/api/aulas"], ["get", "/api/sesion"], ...RUTAS_ADMIN]) {
+    for (const [metodo, ruta, cuerpo] of [["get", "/api/aulas"], ["get", "/api/reservas/mias"], ["get", "/api/usuarios"], ...RUTAS_ADMIN]) {
       const res = await request(app)[metodo](ruta).send(cuerpo);
       expect(res.status, `${metodo} ${ruta}`).toBe(401);
     }
@@ -42,8 +42,9 @@ describe("Permisos", () => {
 
   it("después de cerrar sesión las rutas protegidas responden 401 (HU03)", async () => {
     const agente = await ingresarComo("estudiante");
-    expect((await agente.get("/api/sesion")).status).toBe(200);
+    expect((await agente.get("/api/reservas/mias")).status).toBe(200);
     expect((await agente.post("/auth/salir")).status).toBe(204);
-    expect((await agente.get("/api/sesion")).status).toBe(401);
+    expect((await agente.get("/api/reservas/mias")).status).toBe(401);
+    expect((await agente.get("/api/sesion")).body).toBeNull();
   });
 });
