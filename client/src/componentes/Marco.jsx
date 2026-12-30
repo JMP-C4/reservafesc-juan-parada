@@ -11,6 +11,7 @@ export const MENU = [
   { ruta: "/", texto: "Explorar aulas", icono: "▦", roles: ["estudiante", "docente", "administrador"] },
   { ruta: "/reservar", texto: "Nueva reserva", icono: "+", roles: ["estudiante", "docente", "administrador"] },
   { ruta: "/mis-reservas", texto: "Mis reservas", icono: "▣", roles: ["estudiante", "docente", "administrador"] },
+  { ruta: "/estadisticas", texto: "Estadísticas", icono: "▥", roles: ["docente", "administrador"] },
   { ruta: "/admin/pendientes", texto: "Reservas pendientes", icono: "◷", roles: ["administrador"] },
   { ruta: "/admin/aulas", texto: "Administrar aulas", icono: "⚙", roles: ["administrador"] },
   { ruta: "/admin/usuarios", texto: "Usuarios y roles", icono: "☺", roles: ["administrador"] },

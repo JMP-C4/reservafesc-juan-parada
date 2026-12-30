@@ -10,6 +10,7 @@ import { rutasAulas } from "./rutas/aulas.rutas.js";
 import { rutasReservas } from "./rutas/reservas.rutas.js";
 import { rutasAutenticacion } from "./rutas/autenticacion.rutas.js";
 import { rutasUsuarios } from "./rutas/usuarios.rutas.js";
+import { rutasEstadisticas } from "./rutas/estadisticas.rutas.js";
 import * as reservasControlador from "./controladores/reservas.controlador.js";
 import { sesionActual } from "./controladores/autenticacion.controlador.js";
 
@@ -45,6 +46,7 @@ export function crearApp() {
   app.use("/api/aulas", rutasAulas);
   app.use("/api/reservas", rutasReservas);
   app.use("/api/usuarios", rutasUsuarios);
+  app.use("/api/estadisticas", rutasEstadisticas);
   app.use("/auth", rutasAutenticacion);
 
   app.use(rutaNoEncontrada);

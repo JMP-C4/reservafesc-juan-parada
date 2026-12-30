@@ -35,6 +35,7 @@ client/
 | `/` | Explorar aulas con filtros | Sí | Todos |
 | `/reservar` | Nueva reserva, con franjas libres u ocupadas | Sí | Todos |
 | `/mis-reservas` | Mis reservas y cancelación | Sí | Todos |
+| `/estadisticas` | Dashboard: ocupación por aula, reservas por día y tasa de aprobación | Sí | Docente y administrador |
 | `/admin/pendientes` | Bandeja de pendientes: aprobar o rechazar | Sí | Administrador |
 | `/admin/aulas` | Crear, editar, activar y desactivar aulas | Sí | Administrador |
 | `/admin/usuarios` | Usuarios y cambio de rol | Sí | Administrador |
@@ -56,6 +57,8 @@ client/
 | `EstadoReserva` | Insignia de color según el estado. | `estado`. |
 | `Encabezado` | Título y descripción de cada pantalla. | `titulo`, `descripcion`, `children`. |
 | `SelectorTema` | Botones de tema claro y oscuro. Lo recuerda en `localStorage`. | — |
+| `Dashboard` (página) | Filtros de fecha, tres recuadros de cifras y dos gráficos de barras (Recharts) con su tabla de datos. | Pide `/api/estadisticas` cada vez que cambia el rango. |
+| `useColorGrafico` | Hook que lee los colores del gráfico desde las variables CSS y los vuelve a leer al cambiar de tema. | — |
 | `FormularioAula` (en `AdministrarAulas.jsx`) | Formulario para crear o editar un aula. | `inicial`, `textoBoton`, `alGuardar`, `alCancelar`. |
 
 ## 4. Manejo del estado
@@ -68,6 +71,7 @@ client/
 | Lista filtrada y contador | **No es estado**: se calcula en cada render con `filtrarAulas(aulas, filtros)` | Si se guardara aparte, podría quedar distinta de la lista (Laboratorio 5, opción B2). |
 | Datos del formulario de reserva | Un objeto en `useState` en `NuevaReserva` | Un solo `cambiar` actualiza cualquier campo por su `name`. |
 | Franjas libres u ocupadas | `useState` en `NuevaReserva`, con un `useEffect` que se repite al cambiar aula o fecha | Dependen de dos campos y vienen de la API. |
+| Rango de fechas del dashboard | `useState` en `Dashboard`, con un `useEffect` que pide los datos al cambiar | Los botones rápidos solo cambian este estado. |
 | Tema claro u oscuro | `useState` en `SelectorTema` y `localStorage` | Se recuerda al volver. |
 
 ## 5. Cómo se consume la API
@@ -97,6 +101,14 @@ Es la del mockup de Figma del Laboratorio 3. Los valores están en las variables
 - **Diseño adaptable, mobile-first:** los estilos base son para celular. Con una sola media query de 768 px (`48rem`) aparece la barra lateral fija y las filas pasan de columna a renglón. Las tarjetas usan `grid` con `auto-fit` y `minmax(min(13rem, 100%), 1fr)` (Laboratorio 3).
 - Las listas de reservas, aulas y usuarios son **filas apiladas** y no tablas, para que no haya desplazamiento lateral a 390 px.
 - `app.css` agrega lo nuevo (ingreso, filas, insignias de estado, formulario en línea) usando las mismas variables, así funciona igual en los dos temas.
+
+### Dashboard
+
+- **Formas:** la tasa de aprobación es un solo número, así que se muestra como recuadro y no como gráfico. La ocupación es una barra horizontal por aula (nombres legibles) y las reservas por día son barras verticales en orden de fecha.
+- **Color:** una sola serie por gráfico, así que no hay leyenda. El color `--color-grafico` es `#2f8a5b` en claro y `#4fae7c` en oscuro. Se probaron con un validador de paletas: el primario de la marca (`#1f4d3d` / `#a6dcbf`) tenía buen contraste pero quedaba fuera de la banda de claridad para gráficos, por eso se usa el verde de éxito, que sí pasa.
+- **Accesibilidad:** cada gráfico tiene un recuadro «Ver los datos en tabla» y un globo al pasar el mouse con el valor exacto. El texto usa los colores de texto, nunca el color de la barra.
+- **Carga diferida:** Recharts pesa unos 430 kB, así que `Dashboard` se carga con `React.lazy` solo cuando alguien abre `/estadisticas`. El resto de la app no lo descarga.
+- Las barras se dibujan sin animación (`isAnimationActive={false}`): con la animación, las capturas y los lectores de pantalla podían encontrar el gráfico vacío.
 
 ## 7. Accesibilidad y compatibilidad
 

@@ -142,7 +142,18 @@ Las fechas se calculan a partir del día en que se ejecuta `npm run db:crear`, p
 
 ## 6. Consultas de las estadísticas
 
-Todavía no hay dashboard en esta versión. Esta sección se completa cuando se agreguen las estadísticas (HU17 a HU19).
+Están en `server/src/datos/estadisticas.datos.js` y las usa `GET /api/estadisticas?desde&hasta`. Las tres filtran por la **fecha de la reserva** (no por cuándo se creó), con los dos días del rango incluidos.
+
+| Indicador | Cómo se calcula | Consulta |
+| --- | --- | --- |
+| Ocupación por aula (HU17) | Reservas **aprobadas** del aula ÷ franjas posibles. Franjas posibles = días del rango × 7. | `aulas LEFT JOIN reservas` con `COUNT(...) FILTER (WHERE estado = 'aprobada')`. El `LEFT JOIN` hace que las aulas sin reservas salgan con 0 %. |
+| Reservas por día (HU18) | Todas las reservas del día **menos las canceladas** (pendientes, aprobadas y rechazadas cuentan como solicitudes). | `generate_series(desde, hasta, '1 day') LEFT JOIN reservas`: así los días sin reservas salen con 0 y el gráfico no salta días. |
+| Tasa de aprobación (HU19) | Aprobadas ÷ (aprobadas + rechazadas). Las pendientes y canceladas no cuentan porque no tienen decisión. | Un solo `SELECT` con dos `COUNT(...) FILTER`. |
+
+- Los porcentajes se redondean a un decimal en el servidor. Si no hay nada que dividir (rango sin decisiones), el resultado es 0 y no un error.
+- El rango máximo es de 366 días, para que una petición no recorra toda la tabla sin necesidad.
+- Los índices `reservas_fecha` y `reservas_estado_fecha` (sección 4) son los que usan estas consultas para filtrar por fecha.
+- **Comprobación:** `server/pruebas/estadisticas.test.js` compara cada cifra de la API con un conteo hecho a mano en SQL sobre los datos de prueba (12 aprobadas y 6 rechazadas → 66.7 %).
 
 ## 7. Cambios respecto al modelo de partida
 

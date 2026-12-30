@@ -3,6 +3,8 @@
 
 /* Los controles del navegador no heredan la tipografía por defecto. */
 button, input, select, textarea { font-family: inherit; }
+/* Los botones tampoco heredan el color del texto (en el Laboratorio 3 eran enlaces <a>). */
+button { color: inherit; }
 
 .cargando { padding: var(--espacio-xl); text-align: center; }
 
@@ -88,3 +90,42 @@ textarea.formulario__campo { resize: vertical; font: inherit; }
   .formulario--linea { grid-template-columns: 1fr 8rem 1fr auto; align-items: end; }
   .formulario--linea__mensaje { grid-column: 1 / -1; }
 }
+
+/* ---------- Dashboard ---------- */
+/* Color de las barras, validado contra la superficie de cada tema. */
+:root { --color-grafico: #2f8a5b; }
+:root[data-tema="oscuro"] { --color-grafico: #4fae7c; }
+
+.filtros--rango { align-items: end; }
+.filtros__atajos { display: flex; flex-wrap: wrap; gap: var(--espacio-sm); }
+
+.recuadros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--espacio-md);
+  margin: var(--espacio-md) 0;
+}
+.recuadro p { margin: 0; }
+.recuadro__etiqueta { font-size: var(--texto-sm); color: var(--color-texto-suave); }
+.recuadro__valor { font-size: 2.5rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.recuadro__nota { font-size: var(--texto-sm); color: var(--color-texto-suave); }
+
+.grafico { margin-bottom: var(--espacio-md); }
+.grafico h2 { margin: 0; }
+.grafico__lienzo { width: 100%; margin-top: var(--espacio-md); min-width: 0; }
+.globo {
+  background: var(--color-superficie);
+  border: 0.0625rem solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-sm) var(--espacio-md);
+  box-shadow: var(--sombra);
+  font-size: var(--texto-sm);
+}
+.globo p { margin: 0; }
+.globo__titulo { font-weight: 700; }
+
+.tabla-datos { margin-top: var(--espacio-sm); font-size: var(--texto-sm); }
+.tabla-datos summary { cursor: pointer; color: var(--color-texto-suave); }
+.tabla-datos table { width: 100%; border-collapse: collapse; margin-top: var(--espacio-sm); }
+.tabla-datos th, .tabla-datos td { text-align: left; padding: 0.25rem 0.5rem; border-bottom: 0.0625rem solid var(--color-borde); }
+.tabla-datos td:not(:first-child), .tabla-datos th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }

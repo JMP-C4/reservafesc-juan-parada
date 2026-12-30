@@ -51,6 +51,7 @@ Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "mensaje 
 | PATCH | `/api/reservas/:id/cancelar` | Quien la solicitó | Cancela la reserva (RN-06). |
 | GET | `/api/reservas/pendientes` | Administrador | Bandeja de reservas pendientes, ordenadas por fecha. |
 | PATCH | `/api/reservas/:id/decision` | Administrador | Aprueba o rechaza una pendiente. |
+| GET | `/api/estadisticas?desde=AAAA-MM-DD&hasta=AAAA-MM-DD` | Docente y administrador | Ocupación por aula, reservas por día y tasa de aprobación del rango (HU17 a HU19). Las dos fechas son obligatorias. |
 | GET | `/api/usuarios` | Administrador | Lista de usuarios con su rol. |
 | PATCH | `/api/usuarios/:id/rol` | Administrador | Cambia el rol de un usuario (RN-08). |
 | GET | `/auth/opciones` | Público | Qué formas de ingreso están disponibles (Google, desarrollo) y el dominio permitido. |
@@ -60,6 +61,8 @@ Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "mensaje 
 | POST | `/auth/salir` | Con sesión | Cierra la sesión. |
 
 ### Ejemplos
+
+`GET /api/estadisticas?desde=2026-12-01&hasta=2026-12-31` responde `200` con `{ desde, hasta, dias, franjasPosibles, ocupacion: [{ id, nombre, activa, reservadas, porcentaje }], porDia: [{ fecha, cantidad }], tasaAprobacion: { aprobadas, rechazadas, decididas, porcentaje } }`. Errores: 400 si una fecha no tiene el formato `AAAA-MM-DD`, si `desde` es posterior a `hasta` o si el rango pasa de 366 días; 403 para el estudiante.
 
 **Solicitar una reserva**
 
@@ -213,6 +216,7 @@ Las pruebas usan la base `reservafesc_pruebas`, que se borra y se vuelve a crear
 | `pruebas/reservas.test.js` | RN-01 a RN-07 y RN-10: crear, choque de horario, fecha, capacidad, datos inválidos, aula desactivada, aprobar, rechazar, cancelar y «mis reservas». |
 | `pruebas/permisos.test.js` | 403 para estudiante y docente en las rutas de administrador, 401 sin sesión, cierre de sesión. |
 | `pruebas/autenticacion.test.js` | RN-09 (dominio y correo verificado, sin crear usuario), usuario nuevo como estudiante, `state` inválido, cookie httpOnly, cambio de rol, RN-08. |
+| `pruebas/estadisticas.test.js` | Cada cifra del dashboard contra un conteo manual en SQL, rango inválido (400) y estudiante sin permiso (403). |
 | `pruebas/aulas.test.js` | Listado, creación con nombre repetido, desactivación con historial y disponibilidad por franja. |
 
-Resultado al 29 de diciembre de 2026: **38 pruebas, 38 aprobadas**.
+Resultado al 29 de diciembre de 2026: **43 pruebas, 43 aprobadas**.
