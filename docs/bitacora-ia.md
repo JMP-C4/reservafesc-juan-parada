@@ -63,3 +63,8 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué se preguntó:** Cómo completar la documentación sin inventar el enlace de Figma, aprobaciones de terceros o fusiones en `main`.
 - **Qué sirvió:** Buscar el enlace en archivos, historial, issues y Project; registrar las validaciones y renders reales; y dejar explícitos los pasos que requieren otro integrante.
 - **Qué se corrigió o verificó:** No se encontró un enlace de Figma verificable. Los PR quedaron preparados para revisión ajena y no se aprobaron ni fusionaron desde la cuenta autora.
+
+## Proyecto final · Backend y base de datos (Camilo Ramirez)
+- **Qué se preguntó:** Construir el servidor Express por capas, el esquema de PostgreSQL y la API de aulas y reservas con las reglas RN-01 a RN-10 de la especificación, partiendo de las aulas y validaciones de los laboratorios.
+- **Qué sirvió:** El índice único parcial para RN-02, el `CHECK` para RN-05, leer el rol de la base en cada petición y calcular «hoy» con la hora de Colombia.
+- **Qué se corrigió o verificó:** La base de Docker no conectaba porque en el computador ya hay un PostgreSQL 18 instalado en el puerto 5432; se movió la de Docker al 5433 en lugar de detener el servicio. Se ejecutaron las 26 pruebas automáticas contra una base aparte y todas pasaron.

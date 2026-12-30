@@ -1,0 +1,184 @@
+# Documento de backend · ReservaFESC
+
+API REST hecha con **Node.js (20.19 o superior)** y **Express 5**. Guarda los datos en PostgreSQL (ver `docs/base-de-datos.md`).
+
+## 1. Estructura de carpetas
+
+```
+server/
+├── src/
+│   ├── index.js            Punto de entrada: levanta el servidor
+│   ├── app.js              Arma Express: sesión, rutas y manejo de errores
+│   ├── config.js           Lee las variables de entorno
+│   ├── rutas/              Reciben la petición y aplican sesión y rol
+│   ├── controladores/      Leen la petición y arman la respuesta HTTP
+│   ├── servicios/          Aplican las reglas del negocio (RN-01 a RN-10)
+│   ├── datos/              Consultas SQL con parámetros
+│   ├── middlewares/        Sesión y rol, registro de peticiones, errores
+│   ├── utilidades/         Fechas, franjas, errores con código HTTP
+│   └── db/                 Conexión, esquema.sql, datos de prueba
+├── pruebas/                Pruebas automáticas con Vitest y Supertest
+└── .env.example            Nombres de las variables de entorno
+```
+
+Una petición recorre las capas en este orden (RNF-08):
+
+```
+ruta  →  middleware de sesión y rol  →  controlador  →  servicio  →  datos  →  PostgreSQL
+```
+
+- **Rutas** (`rutas/*.rutas.js`): dicen qué URL atiende cada controlador y qué rol puede usarla.
+- **Controladores** (`controladores/*.controlador.js`): sacan los datos de `req` (parámetros, cuerpo, usuario) y responden con `res.json`. No tienen reglas del negocio.
+- **Servicios** (`servicios/*.servicio.js`): validan los datos y aplican las reglas. Si algo no se cumple, lanzan un `ErrorHttp` con el código y el mensaje.
+- **Datos** (`datos/*.datos.js`): solo hablan con la base. Cada función es una consulta SQL con parámetros.
+
+## 2. Endpoints
+
+Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "mensaje para el usuario" }`.
+
+| Método | Ruta | Rol | Qué hace |
+| --- | --- | --- | --- |
+| GET | `/api/salud` | Público | Comprueba que el servidor responde. |
+| GET | `/api/franjas` | Público | Las siete franjas de RN-01. |
+| GET | `/api/sesion` | Con sesión | Datos del usuario que ingresó. |
+| GET | `/api/aulas` | Con sesión | Aulas activas. El administrador con `?todas=1` ve también las desactivadas. |
+| GET | `/api/aulas/:id` | Con sesión | Una aula. |
+| GET | `/api/aulas/:id/disponibilidad?fecha=AAAA-MM-DD` | Con sesión | Las siete franjas del aula en esa fecha, libres u ocupadas. |
+| POST | `/api/aulas` | Administrador | Crea un aula. |
+| PUT | `/api/aulas/:id` | Administrador | Edita un aula, o la desactiva con `activa: false`. |
+| GET | `/api/reservas/mias` | Con sesión | Reservas del usuario, ordenadas por fecha y franja. |
+| POST | `/api/reservas` | Con sesión | Solicita una reserva (queda pendiente). |
+| PATCH | `/api/reservas/:id/cancelar` | Quien la solicitó | Cancela la reserva (RN-06). |
+| GET | `/api/reservas/pendientes` | Administrador | Bandeja de reservas pendientes, ordenadas por fecha. |
+| PATCH | `/api/reservas/:id/decision` | Administrador | Aprueba o rechaza una pendiente. |
+| POST | `/auth/desarrollo` | Público, solo en desarrollo | Ingreso sin Google con un usuario de prueba. |
+| POST | `/auth/salir` | Con sesión | Cierra la sesión. |
+
+### Ejemplos
+
+**Solicitar una reserva**
+
+```http
+POST /api/reservas
+Content-Type: application/json
+Cookie: reservafesc.sid=...
+
+{ "aula_id": 1, "fecha": "2027-01-20", "franja": "08:00-10:00", "personas": 20, "motivo": "Grupo de estudio" }
+```
+
+Respuesta `201 Created`:
+
+```json
+{ "id": 31, "usuario_id": 1, "aula_id": 1, "aula": "A103", "fecha": "2027-01-20",
+  "franja": "08:00-10:00", "personas": 20, "motivo": "Grupo de estudio", "estado": "pendiente",
+  "creado_en": "2026-12-29T19:20:00.000Z", "decidida_por": null, "decidida_en": null,
+  "solicitante": "Laura Martín", "correo_solicitante": "estudiante@fesc.edu.co" }
+```
+
+Errores posibles:
+
+| Código | Cuándo | Mensaje de ejemplo |
+| --- | --- | --- |
+| 400 | Fecha de hoy o anterior (RN-03) | «La fecha de la reserva debe ser posterior a hoy.» |
+| 400 | Más personas que la capacidad (RN-04) | «Sin cupo: el aula A103 tiene 30 puestos.» |
+| 400 | Franja que no es de las siete (RN-01), campo vacío o con tipo incorrecto | «La franja no es válida.» |
+| 400 | Aula desactivada (RN-07) | «El aula A103 está desactivada y no se puede reservar.» |
+| 401 | Sin sesión | «Debe iniciar sesión.» |
+| 409 | El aula ya tiene una reserva pendiente o aprobada en esa fecha y franja (RN-02) | «El aula A103 ya está reservada el 2027-01-20 en la franja 08:00-10:00.» |
+
+**Aprobar una reserva**
+
+```http
+PATCH /api/reservas/31/decision
+Content-Type: application/json
+
+{ "estado": "aprobada" }
+```
+
+Respuesta `200 OK` con la reserva, `estado: "aprobada"`, `decidida_por` y `decidida_en` llenos. Errores: 400 si el estado no es `aprobada` ni `rechazada`, 403 si no es administrador, 404 si no existe, 409 si ya no está pendiente.
+
+**Cancelar una reserva**
+
+`PATCH /api/reservas/31/cancelar` responde `200` con `estado: "cancelada"`. Errores: 403 si es de otra persona, 409 si ya está rechazada o cancelada, o si la fecha ya pasó.
+
+**Crear un aula**
+
+`POST /api/aulas` con `{ "nombre": "F101", "capacidad": 15, "ubicacion": "Bloque F" }` responde `201`. Errores: 400 si falta el nombre o la capacidad no es un entero entre 1 y 500, 409 si el nombre ya existe.
+
+## 3. Autenticación
+
+La sesión se guarda en el servidor (tabla `sesiones`) y el navegador solo recibe una cookie `reservafesc.sid` con estas opciones (RNF-04):
+
+| Opción | Valor | Para qué |
+| --- | --- | --- |
+| `httpOnly` | `true` | El JavaScript de la página no puede leer la cookie. |
+| `sameSite` | `lax` | El navegador no la envía en formularios POST de otros sitios. |
+| `secure` | `true` en producción | Solo viaja por HTTPS. |
+| `maxAge` | 8 horas | La sesión vence sola. |
+
+Al ingresar, `req.session.regenerate` cambia el identificador de la sesión, y en la sesión se guarda **solo el id del usuario**.
+
+**Ingreso de desarrollo.** `POST /auth/desarrollo` con `{ "correo": "admin@fesc.edu.co" }` abre la sesión de un usuario de prueba sin pasar por Google. Solo existe si `PERMITIR_INGRESO_DESARROLLO=true` **y** `NODE_ENV` no es `production`. Si no, la ruta no se registra y responde 404.
+
+## 4. Autorización
+
+- `requiereSesion` (en `middlewares/sesion.js`) busca al usuario en la base **en cada petición**. El rol nunca se toma de la cookie ni de lo que envía el navegador, así que un cambio de rol aplica en la siguiente petición. Si no hay sesión, o el usuario ya no existe o está inactivo, responde **401**.
+- `requiereRol("administrador")` deja pasar solo a esos roles y a los demás les responde **403**, aunque escriban la dirección a mano.
+- La regla «solo quien la solicitó puede cancelarla» se revisa en el servicio, porque depende de la reserva.
+
+## 5. Validaciones y manejo de errores
+
+El servidor repite todas las validaciones aunque la pantalla ya las haya hecho (RN-10). Los servicios lanzan un `ErrorHttp(código, mensaje)` y el middleware `manejarErrores` lo convierte en la respuesta JSON.
+
+| Código | Se devuelve cuando |
+| --- | --- |
+| 400 | Datos inválidos: tipo incorrecto, campo vacío, fecha no válida o no futura, franja que no existe, personas fuera de rango, aula desactivada, JSON mal formado, id que no es un número. |
+| 401 | No hay sesión, o venció. |
+| 403 | El rol no tiene permiso, o la reserva es de otra persona. |
+| 404 | El aula, la reserva o la ruta no existen. |
+| 409 | Choque de horario (RN-02), nombre de aula repetido, reserva que ya no está en un estado que permita la acción. |
+| 500 | Error inesperado. El usuario ve «Ocurrió un error en el servidor» y el detalle queda en la consola. |
+
+Los números deben llegar como números en el JSON (`"personas": 10`, no `"10"`).
+
+La fecha de «hoy» se calcula con la hora de Colombia (`America/Bogota`), para que RN-03 y RN-06 no dependan de la zona horaria del servidor.
+
+**Registro (RNF-09).** Cada petición se escribe en la consola con fecha, método, ruta, código y duración, por ejemplo `2026-12-29T19:20:00.000Z POST /api/reservas 201 12ms`. Los errores 500 se escriben con su detalle.
+
+## 6. Variables de entorno
+
+Están en `server/.env.example`. El archivo `.env` real no se sube al repositorio (RNF-03).
+
+| Variable | Para qué sirve | Ejemplo |
+| --- | --- | --- |
+| `PORT` | Puerto del servidor. | `3000` |
+| `DATABASE_URL` | Conexión a PostgreSQL. | `postgres://reservafesc:reservafesc@localhost:5433/reservafesc` |
+| `SESSION_SECRET` | Firma la cookie de sesión. Debe ser largo y aleatorio. | `un-texto-largo-y-aleatorio` |
+| `GOOGLE_CLIENT_ID` | ID del cliente OAuth de Google. | `123-abc.apps.googleusercontent.com` |
+| `GOOGLE_CLIENT_SECRET` | Secreto del cliente OAuth. | `GOCSPX-...` |
+| `GOOGLE_REDIRECT_URI` | Dirección a la que Google devuelve al usuario. | `http://localhost:3000/auth/google/callback` |
+| `DOMINIO_PERMITIDO` | Dominio de correo que puede ingresar (RN-09). | `fesc.edu.co` |
+| `CLIENT_URL` | Dirección del cliente React. | `http://localhost:5173` |
+| `PERMITIR_INGRESO_DESARROLLO` | Habilita `POST /auth/desarrollo`. Nunca en producción. | `true` |
+
+## 7. Cómo ejecutar el servidor y sus pruebas
+
+```
+docker compose up -d          # desde la raíz del repositorio: PostgreSQL en el puerto 5433
+cd server
+cp .env.example .env          # en Windows: copy .env.example .env
+npm install
+npm run db:crear              # tablas y datos de prueba
+npm run dev                   # servidor en http://localhost:3000, se reinicia al guardar
+npm test                      # pruebas automáticas
+```
+
+Las pruebas usan la base `reservafesc_pruebas`, que se borra y se vuelve a crear antes de cada prueba, así que no tocan los datos de desarrollo. Con otra base se indica en `DATABASE_URL_PRUEBAS`.
+
+| Archivo | Qué prueba |
+| --- | --- |
+| `pruebas/reservas.test.js` | RN-01 a RN-07 y RN-10: crear, choque de horario, fecha, capacidad, datos inválidos, aula desactivada, aprobar, rechazar, cancelar y «mis reservas». |
+| `pruebas/permisos.test.js` | 403 para estudiante y docente en las rutas de administrador, 401 sin sesión, cierre de sesión. |
+| `pruebas/aulas.test.js` | Listado, creación con nombre repetido, desactivación con historial y disponibilidad por franja. |
+
+Resultado al 29 de diciembre de 2026: **26 pruebas, 26 aprobadas**.
