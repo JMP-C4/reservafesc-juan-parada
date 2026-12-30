@@ -1,0 +1,65 @@
+# HU25: integración continua. Corre en cada pull request hacia main y en cada push a main.
+# Para que un pull request no se pueda unir si falla, el administrador del repositorio
+# debe marcar los dos trabajos («servidor» y «cliente») como obligatorios en
+# Settings → Branches → regla de protección de main → «Require status checks to pass».
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  servidor:
+    name: servidor
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: reservafesc
+          POSTGRES_PASSWORD: reservafesc
+          POSTGRES_DB: reservafesc_pruebas
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U reservafesc"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: server
+    env:
+      # Base solo para pruebas dentro del runner; no es un secreto real.
+      DATABASE_URL_PRUEBAS: postgres://reservafesc:reservafesc@localhost:5432/reservafesc_pruebas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  cliente:
+    name: cliente
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

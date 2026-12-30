@@ -13,6 +13,7 @@ import { rutasUsuarios } from "./rutas/usuarios.rutas.js";
 import { rutasEstadisticas } from "./rutas/estadisticas.rutas.js";
 import * as reservasControlador from "./controladores/reservas.controlador.js";
 import { sesionActual } from "./controladores/autenticacion.controlador.js";
+import { rutasDocumentacion } from "./documentacion.js";
 
 const AlmacenPg = conectarPg(session);
 
@@ -43,6 +44,7 @@ export function crearApp() {
   app.get("/api/salud", (req, res) => res.json({ estado: "ok" }));
   app.get("/api/franjas", reservasControlador.franjas);
   app.get("/api/sesion", sesionActual);
+  app.use("/api", rutasDocumentacion); // /api/docs y /api/docs.json (públicas)
   app.use("/api/aulas", rutasAulas);
   app.use("/api/reservas", rutasReservas);
   app.use("/api/usuarios", rutasUsuarios);

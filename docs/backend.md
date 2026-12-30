@@ -10,6 +10,7 @@ server/
 │   ├── index.js            Punto de entrada: levanta el servidor
 │   ├── app.js              Arma Express: sesión, rutas y manejo de errores
 │   ├── config.js           Lee las variables de entorno
+│   ├── documentacion.js    Publica openapi.yaml en /api/docs (Swagger UI)
 │   ├── rutas/              Reciben la petición y aplican sesión y rol
 │   ├── controladores/      Leen la petición y arman la respuesta HTTP
 │   ├── servicios/          Aplican las reglas del negocio (RN-01 a RN-10)
@@ -18,6 +19,7 @@ server/
 │   ├── utilidades/         Fechas, franjas, errores con código HTTP
 │   └── db/                 Conexión, esquema.sql, datos de prueba
 ├── pruebas/                Pruebas automáticas con Vitest y Supertest
+├── openapi.yaml            Contrato de la API (OpenAPI 3)
 └── .env.example            Nombres de las variables de entorno
 ```
 
@@ -36,10 +38,13 @@ ruta  →  middleware de sesión y rol  →  controlador  →  servicio  →  da
 
 Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "mensaje para el usuario" }`.
 
+El contrato completo, con los datos de entrada, las respuestas y los errores de cada endpoint, está en [`server/openapi.yaml`](../server/openapi.yaml). Con el servidor encendido se puede ver y probar en **http://localhost:3000/api/docs** (Swagger UI). La prueba `documentacion.test.js` llama a cada ruta del archivo y falla si alguna no existe en el servidor, para que la documentación no quede desactualizada.
+
 | Método | Ruta | Rol | Qué hace |
 | --- | --- | --- | --- |
 | GET | `/api/salud` | Público | Comprueba que el servidor responde. |
 | GET | `/api/franjas` | Público | Las siete franjas de RN-01. |
+| GET | `/api/docs` | Público | Documentación OpenAPI (Swagger UI). `/api/docs.json` entrega el mismo contrato en JSON. |
 | GET | `/api/sesion` | Público | Datos del usuario que ingresó, o `null` si no hay sesión. |
 | GET | `/api/aulas` | Con sesión | Aulas activas. El administrador con `?todas=1` ve también las desactivadas. |
 | GET | `/api/aulas/:id` | Con sesión | Una aula. |
@@ -217,6 +222,7 @@ Las pruebas usan la base `reservafesc_pruebas`, que se borra y se vuelve a crear
 | `pruebas/permisos.test.js` | 403 para estudiante y docente en las rutas de administrador, 401 sin sesión, cierre de sesión. |
 | `pruebas/autenticacion.test.js` | RN-09 (dominio y correo verificado, sin crear usuario), usuario nuevo como estudiante, `state` inválido, cookie httpOnly, cambio de rol, RN-08. |
 | `pruebas/estadisticas.test.js` | Cada cifra del dashboard contra un conteo manual en SQL, rango inválido (400) y estudiante sin permiso (403). |
+| `pruebas/documentacion.test.js` | `/api/docs` responde y cada ruta de `openapi.yaml` existe en el servidor. |
 | `pruebas/aulas.test.js` | Listado, creación con nombre repetido, desactivación con historial y disponibilidad por franja. |
 
-Resultado al 29 de diciembre de 2026: **43 pruebas, 43 aprobadas**.
+Resultado al 29 de diciembre de 2026: **45 pruebas, 45 aprobadas**.

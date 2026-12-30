@@ -1,0 +1,6 @@
+# Guarda los archivos de texto con fin de línea LF en el repositorio, sin importar el
+# sistema operativo de quien hace el commit (evita avisos LF/CRLF y diferencias falsas).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

@@ -1,0 +1,418 @@
+openapi: 3.0.3
+info:
+  title: ReservaFESC API
+  version: 1.0.0
+  description: |
+    API REST de ReservaFESC. Todas las respuestas son JSON y los errores tienen la forma
+    `{ "error": "mensaje" }`. La sesión viaja en la cookie httpOnly `reservafesc.sid`:
+    para probar desde esta página, ingrese primero en el cliente (http://localhost:5173)
+    o con `POST /auth/desarrollo` en desarrollo.
+servers:
+  - url: http://localhost:3000
+tags:
+  - name: Sistema
+  - name: Autenticación
+  - name: Aulas
+  - name: Reservas
+  - name: Usuarios
+  - name: Estadísticas
+
+components:
+  securitySchemes:
+    cookieSesion:
+      type: apiKey
+      in: cookie
+      name: reservafesc.sid
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+  schemas:
+    Error:
+      type: object
+      properties:
+        error: { type: string, example: "Debe iniciar sesión." }
+    Franja:
+      type: string
+      enum: ["06:00-08:00", "08:00-10:00", "10:00-12:00", "14:00-16:00", "16:00-18:00", "18:00-20:00", "20:00-22:00"]
+    Rol:
+      type: string
+      enum: [estudiante, docente, administrador]
+    Usuario:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        correo: { type: string, example: estudiante@fesc.edu.co }
+        nombre: { type: string, example: Laura Martín }
+        rol: { $ref: "#/components/schemas/Rol" }
+        activo: { type: boolean }
+    Aula:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        nombre: { type: string, example: A103 }
+        capacidad: { type: integer, example: 30 }
+        ubicacion: { type: string, example: "Bloque A, piso 1" }
+        activa: { type: boolean, example: true }
+    AulaEntrada:
+      type: object
+      required: [nombre, capacidad]
+      properties:
+        nombre: { type: string, maxLength: 60, example: F101 }
+        capacidad: { type: integer, minimum: 1, maximum: 500, example: 35 }
+        ubicacion: { type: string, example: "Bloque F, piso 1" }
+        activa: { type: boolean, example: true }
+    Reserva:
+      type: object
+      properties:
+        id: { type: integer, example: 31 }
+        usuario_id: { type: integer }
+        aula_id: { type: integer }
+        aula: { type: string, example: A103 }
+        fecha: { type: string, format: date, example: "2027-01-20" }
+        franja: { $ref: "#/components/schemas/Franja" }
+        personas: { type: integer, example: 20 }
+        motivo: { type: string, example: Grupo de estudio }
+        estado: { type: string, enum: [pendiente, aprobada, rechazada, cancelada] }
+        creado_en: { type: string, format: date-time }
+        decidida_por: { type: integer, nullable: true }
+        decidida_en: { type: string, format: date-time, nullable: true }
+        solicitante: { type: string, example: Laura Martín }
+        correo_solicitante: { type: string, example: estudiante@fesc.edu.co }
+  responses:
+    NoValido:
+      description: Datos inválidos.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    SinSesion:
+      description: No hay sesión.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    SinPermiso:
+      description: El rol no tiene permiso.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    NoEncontrado:
+      description: No existe.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Conflicto:
+      description: Choca con el estado actual de los datos.
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+
+security:
+  - cookieSesion: []
+
+paths:
+  /api/salud:
+    get:
+      tags: [Sistema]
+      summary: Comprueba que el servidor responde.
+      security: []
+      responses:
+        "200": { description: "`{ \"estado\": \"ok\" }`" }
+  /api/franjas:
+    get:
+      tags: [Sistema]
+      summary: Las siete franjas de RN-01.
+      security: []
+      responses:
+        "200":
+          description: Lista de franjas.
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Franja" } } } }
+  /api/sesion:
+    get:
+      tags: [Autenticación]
+      summary: Usuario de la sesión actual, o null si no hay sesión.
+      security: []
+      responses:
+        "200":
+          description: Usuario o null.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Usuario", nullable: true } } }
+
+  /auth/opciones:
+    get:
+      tags: [Autenticación]
+      summary: Formas de ingreso disponibles y dominio permitido.
+      security: []
+      responses:
+        "200":
+          description: Opciones.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  google: { type: boolean }
+                  desarrollo: { type: boolean }
+                  dominio: { type: string, example: fesc.edu.co }
+  /auth/google:
+    get:
+      tags: [Autenticación]
+      summary: Redirige a la pantalla de Google (con state y hd).
+      security: []
+      responses:
+        "302": { description: Redirección a Google, o al cliente con `?error=google-no-configurado`. }
+  /auth/google/callback:
+    get:
+      tags: [Autenticación]
+      summary: Google vuelve aquí; se valida state, firma, correo verificado y dominio (RN-09).
+      security: []
+      parameters:
+        - { name: code, in: query, schema: { type: string } }
+        - { name: state, in: query, schema: { type: string } }
+      responses:
+        "302": { description: "Al cliente (`/`) con la sesión abierta, o a `/ingreso?error=dominio|no-verificado|inactivo|estado|cancelado|google`." }
+  /auth/desarrollo:
+    post:
+      tags: [Autenticación]
+      summary: Ingreso sin Google con un usuario de prueba. Solo existe en desarrollo.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [correo]
+              properties:
+                correo: { type: string, example: admin@fesc.edu.co }
+      responses:
+        "200":
+          description: Sesión abierta; responde el usuario.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Usuario" } } }
+        "400": { $ref: "#/components/responses/NoValido" }
+        "401": { description: El correo no es de un usuario de prueba activo. }
+        "404": { description: En producción esta ruta no existe. }
+  /auth/salir:
+    post:
+      tags: [Autenticación]
+      summary: Cierra la sesión (HU03).
+      responses:
+        "204": { description: Sesión cerrada y cookie borrada. }
+
+  /api/aulas:
+    get:
+      tags: [Aulas]
+      summary: Aulas activas. El administrador con `todas=1` ve también las desactivadas.
+      parameters:
+        - { name: todas, in: query, schema: { type: string, enum: ["1"] } }
+      responses:
+        "200":
+          description: Lista de aulas.
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Aula" } } } }
+        "401": { $ref: "#/components/responses/SinSesion" }
+    post:
+      tags: [Aulas]
+      summary: Crea un aula (administrador).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AulaEntrada" } } }
+      responses:
+        "201":
+          description: Aula creada.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Aula" } } }
+        "400": { $ref: "#/components/responses/NoValido" }
+        "401": { $ref: "#/components/responses/SinSesion" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "409": { $ref: "#/components/responses/Conflicto" }
+  /api/aulas/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      tags: [Aulas]
+      summary: Una aula.
+      responses:
+        "200":
+          description: El aula.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Aula" } } }
+        "401": { $ref: "#/components/responses/SinSesion" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+    put:
+      tags: [Aulas]
+      summary: Edita un aula o la desactiva con `activa false` (administrador, RN-07).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AulaEntrada" } } }
+      responses:
+        "200":
+          description: Aula actualizada.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Aula" } } }
+        "400": { $ref: "#/components/responses/NoValido" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+        "409": { $ref: "#/components/responses/Conflicto" }
+  /api/aulas/{id}/disponibilidad:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      tags: [Aulas]
+      summary: Las siete franjas del aula en una fecha, libres u ocupadas (HU10).
+      parameters:
+        - { name: fecha, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        "200":
+          description: Franjas.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    franja: { $ref: "#/components/schemas/Franja" }
+                    libre: { type: boolean }
+        "400": { $ref: "#/components/responses/NoValido" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+
+  /api/reservas:
+    post:
+      tags: [Reservas]
+      summary: Solicita una reserva; queda pendiente (HU07, RN-01 a RN-04, RN-07, RN-10).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [aula_id, fecha, franja, personas, motivo]
+              properties:
+                aula_id: { type: integer, example: 1 }
+                fecha: { type: string, format: date, example: "2027-01-20" }
+                franja: { $ref: "#/components/schemas/Franja" }
+                personas: { type: integer, minimum: 1, example: 20 }
+                motivo: { type: string, maxLength: 200, example: Grupo de estudio }
+      responses:
+        "201":
+          description: Reserva creada en estado pendiente.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Reserva" } } }
+        "400": { $ref: "#/components/responses/NoValido" }
+        "401": { $ref: "#/components/responses/SinSesion" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+        "409": { description: "RN-02: el aula ya está reservada en esa fecha y franja." }
+  /api/reservas/mias:
+    get:
+      tags: [Reservas]
+      summary: Reservas del usuario, por fecha y franja (HU08).
+      responses:
+        "200":
+          description: Lista.
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Reserva" } } } }
+        "401": { $ref: "#/components/responses/SinSesion" }
+  /api/reservas/pendientes:
+    get:
+      tags: [Reservas]
+      summary: Bandeja de pendientes por fecha (administrador, HU12).
+      responses:
+        "200":
+          description: Lista.
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Reserva" } } } }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+  /api/reservas/{id}/cancelar:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    patch:
+      tags: [Reservas]
+      summary: Cancela una reserva propia pendiente o aprobada con fecha futura (HU09, RN-06).
+      responses:
+        "200":
+          description: Reserva cancelada.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Reserva" } } }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+        "409": { $ref: "#/components/responses/Conflicto" }
+  /api/reservas/{id}/decision:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    patch:
+      tags: [Reservas]
+      summary: Aprueba o rechaza una pendiente (administrador, HU13, RN-05).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [estado]
+              properties:
+                estado: { type: string, enum: [aprobada, rechazada] }
+      responses:
+        "200":
+          description: Reserva decidida, con decidida_por y decidida_en.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Reserva" } } }
+        "400": { $ref: "#/components/responses/NoValido" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+        "409": { $ref: "#/components/responses/Conflicto" }
+
+  /api/usuarios:
+    get:
+      tags: [Usuarios]
+      summary: Usuarios con su rol (administrador, HU14).
+      responses:
+        "200":
+          description: Lista.
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Usuario" } } } }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+  /api/usuarios/{id}/rol:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    patch:
+      tags: [Usuarios]
+      summary: Cambia el rol (administrador, RN-08).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rol]
+              properties:
+                rol: { $ref: "#/components/schemas/Rol" }
+      responses:
+        "200":
+          description: Usuario actualizado.
+          content: { application/json: { schema: { $ref: "#/components/schemas/Usuario" } } }
+        "400": { $ref: "#/components/responses/NoValido" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
+        "404": { $ref: "#/components/responses/NoEncontrado" }
+        "409": { description: "RN-08: no se puede quitar el rol al único administrador." }
+
+  /api/estadisticas:
+    get:
+      tags: [Estadísticas]
+      summary: Ocupación por aula, reservas por día y tasa de aprobación (docente y administrador, HU17 a HU19).
+      parameters:
+        - { name: desde, in: query, required: true, schema: { type: string, format: date, example: "2026-12-01" } }
+        - { name: hasta, in: query, required: true, schema: { type: string, format: date, example: "2026-12-31" } }
+      responses:
+        "200":
+          description: Resumen del rango.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  desde: { type: string, format: date }
+                  hasta: { type: string, format: date }
+                  dias: { type: integer, example: 31 }
+                  franjasPosibles: { type: integer, example: 217 }
+                  ocupacion:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: integer }
+                        nombre: { type: string }
+                        activa: { type: boolean }
+                        reservadas: { type: integer }
+                        porcentaje: { type: number, example: 2.8 }
+                  porDia:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        fecha: { type: string, format: date }
+                        cantidad: { type: integer }
+                  tasaAprobacion:
+                    type: object
+                    properties:
+                      aprobadas: { type: integer }
+                      rechazadas: { type: integer }
+                      decididas: { type: integer }
+                      porcentaje: { type: number, example: 66.7 }
+        "400": { $ref: "#/components/responses/NoValido" }
+        "403": { $ref: "#/components/responses/SinPermiso" }
