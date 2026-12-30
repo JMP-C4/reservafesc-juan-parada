@@ -73,3 +73,8 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué se preguntó:** Implementar el ingreso con Google restringido al dominio (RN-09), la sesión con cookie httpOnly, la administración de roles y RN-08.
 - **Qué sirvió:** Verificar la firma del `id_token` con `google-auth-library`, usar un `state` aleatorio y bloquear las filas de administradores con `FOR UPDATE` dentro de una transacción.
 - **Qué se corrigió o verificó:** El parámetro `hd` de Google solo es una sugerencia, así que la comprobación del dominio se hace en el servidor comparando el dominio exacto del correo; se probó con `@gmail.com`, `@fesc.edu.co.malo.com` y `@otrofesc.edu.co`, y en ningún caso se crea el usuario. 38 pruebas aprobadas. El flujo real con Google no se pudo probar porque faltan las credenciales del equipo.
+
+## Proyecto final · Cliente React (Camilo Ramirez)
+- **Qué se preguntó:** Construir el cliente con React Router a partir del diseño del Laboratorio 3 y los componentes del Laboratorio 5, con pantallas por rol y administración.
+- **Qué sirvió:** Copiar `css/styles.css` sin cambios y reutilizar sus clases; calcular la lista filtrada en cada render; un solo `api()` para manejar errores con mensajes claros; filas apiladas en lugar de tablas para el celular.
+- **Qué se corrigió o verificó:** Se recorrió toda la app en Edge con los tres roles y 28 comprobaciones, todas aprobadas. Dos comprobaciones fallaron una vez porque la prueba miraba la lista antes de que se recargara; se corrigió la prueba, no la app. La consola mostraba 401 al abrir la página porque `/api/sesion` respondía 401 sin sesión; se cambió para que responda `null`. Los botones no heredaban la tipografía y se corrigió en `app.css`.

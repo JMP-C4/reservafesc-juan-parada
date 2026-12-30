@@ -40,7 +40,7 @@ Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "mensaje 
 | --- | --- | --- | --- |
 | GET | `/api/salud` | Público | Comprueba que el servidor responde. |
 | GET | `/api/franjas` | Público | Las siete franjas de RN-01. |
-| GET | `/api/sesion` | Con sesión | Datos del usuario que ingresó. |
+| GET | `/api/sesion` | Público | Datos del usuario que ingresó, o `null` si no hay sesión. |
 | GET | `/api/aulas` | Con sesión | Aulas activas. El administrador con `?todas=1` ve también las desactivadas. |
 | GET | `/api/aulas/:id` | Con sesión | Una aula. |
 | GET | `/api/aulas/:id/disponibilidad?fecha=AAAA-MM-DD` | Con sesión | Las siete franjas del aula en esa fecha, libres u ocupadas. |
