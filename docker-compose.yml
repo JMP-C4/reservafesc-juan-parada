@@ -1,0 +1,15 @@
+# Base de datos PostgreSQL para desarrollo. Uso: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: reservafesc
+      POSTGRES_PASSWORD: reservafesc
+      POSTGRES_DB: reservafesc
+    ports:
+      - "5433:5432"   # 5433 en el computador, para no chocar con un PostgreSQL ya instalado
+    volumes:
+      - datos-reservafesc:/var/lib/postgresql/data
+      - ./server/src/db/crear-base-pruebas.sql:/docker-entrypoint-initdb.d/01-pruebas.sql:ro
+volumes:
+  datos-reservafesc:
