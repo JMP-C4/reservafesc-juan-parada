@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "API REST de ReservaFESC (Express + PostgreSQL)",
-  "engines": { "node": ">=20.19" },
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
@@ -16,6 +18,7 @@
     "dotenv": "^17.0.0",
     "express": "^5.1.0",
     "express-session": "^1.18.1",
+    "google-auth-library": "^10.9.1",
     "pg": "^8.16.0"
   },
   "devDependencies": {

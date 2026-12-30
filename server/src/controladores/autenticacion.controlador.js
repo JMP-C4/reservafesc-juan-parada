@@ -1,5 +1,7 @@
 import * as usuariosDatos from "../datos/usuarios.datos.js";
+import * as autenticacion from "../servicios/autenticacion.servicio.js";
 import { noValido, sinSesion } from "../utilidades/errores.js";
+import { config } from "../config.js";
 
 // Abre la sesión: guarda solo el id del usuario. El rol se consulta en cada petición.
 export function abrirSesion(req, usuario) {
@@ -11,6 +13,41 @@ export function abrirSesion(req, usuario) {
       req.session.save((errorGuardar) => (errorGuardar ? rechazar(errorGuardar) : resolver()));
     });
   });
+}
+
+const volverAlCliente = (res, ruta) => res.redirect(`${config.urlCliente}${ruta}`);
+
+// GET /auth/opciones: qué formas de ingreso están disponibles, para que la pantalla las muestre.
+export function opciones(req, res) {
+  res.json({ google: autenticacion.googleConfigurado(), desarrollo: config.ingresoDesarrollo, dominio: config.dominioPermitido });
+}
+
+// GET /auth/google: envía al usuario a la pantalla de Google.
+export function irAGoogle(req, res) {
+  if (!autenticacion.googleConfigurado()) return volverAlCliente(res, "/ingreso?error=google-no-configurado");
+  const { url, estado } = autenticacion.urlDeIngreso();
+  req.session.estadoOAuth = estado;
+  req.session.save(() => res.redirect(url));
+}
+
+// GET /auth/google/callback: Google devuelve al usuario aquí con un código.
+export async function volverDeGoogle(req, res) {
+  const esperado = req.session.estadoOAuth;
+  delete req.session.estadoOAuth;
+  if (req.query.error) return volverAlCliente(res, "/ingreso?error=cancelado");
+  if (!esperado || req.query.state !== esperado || typeof req.query.code !== "string") {
+    return volverAlCliente(res, "/ingreso?error=estado");
+  }
+  try {
+    const datosGoogle = await autenticacion.verificarCodigo(req.query.code);
+    const usuario = await autenticacion.ingresar(datosGoogle);
+    await abrirSesion(req, usuario);
+    volverAlCliente(res, "/");
+  } catch (error) {
+    if (error instanceof autenticacion.ErrorIngreso) return volverAlCliente(res, `/ingreso?error=${error.codigo}`);
+    console.error("Error en el ingreso con Google:", error);
+    volverAlCliente(res, "/ingreso?error=google");
+  }
 }
 
 // GET /api/sesion: datos del usuario que tiene la sesión abierta.

@@ -51,6 +51,11 @@ Todas las respuestas son JSON. Los errores tienen la forma `{ "error": "mensaje 
 | PATCH | `/api/reservas/:id/cancelar` | Quien la solicitó | Cancela la reserva (RN-06). |
 | GET | `/api/reservas/pendientes` | Administrador | Bandeja de reservas pendientes, ordenadas por fecha. |
 | PATCH | `/api/reservas/:id/decision` | Administrador | Aprueba o rechaza una pendiente. |
+| GET | `/api/usuarios` | Administrador | Lista de usuarios con su rol. |
+| PATCH | `/api/usuarios/:id/rol` | Administrador | Cambia el rol de un usuario (RN-08). |
+| GET | `/auth/opciones` | Público | Qué formas de ingreso están disponibles (Google, desarrollo) y el dominio permitido. |
+| GET | `/auth/google` | Público | Envía al usuario a la pantalla de Google. |
+| GET | `/auth/google/callback` | Público | Google devuelve aquí al usuario; se abre la sesión y se vuelve al cliente. |
 | POST | `/auth/desarrollo` | Público, solo en desarrollo | Ingreso sin Google con un usuario de prueba. |
 | POST | `/auth/salir` | Con sesión | Cierra la sesión. |
 
@@ -101,11 +106,38 @@ Respuesta `200 OK` con la reserva, `estado: "aprobada"`, `decidida_por` y `decid
 
 `PATCH /api/reservas/31/cancelar` responde `200` con `estado: "cancelada"`. Errores: 403 si es de otra persona, 409 si ya está rechazada o cancelada, o si la fecha ya pasó.
 
+**Cambiar un rol**
+
+`PATCH /api/usuarios/2/rol` con `{ "rol": "administrador" }` responde `200` con el usuario. Errores: 400 si el rol no existe, 404 si el usuario no existe, 409 si se intenta quitar el rol al único administrador: «No se puede quitar el rol al único administrador. Nombre otro administrador primero.»
+
 **Crear un aula**
 
 `POST /api/aulas` con `{ "nombre": "F101", "capacidad": 15, "ubicacion": "Bloque F" }` responde `201`. Errores: 400 si falta el nombre o la capacidad no es un entero entre 1 y 500, 409 si el nombre ya existe.
 
 ## 3. Autenticación
+
+### Ingreso con Google, paso a paso
+
+El código está en `servicios/autenticacion.servicio.js` y `controladores/autenticacion.controlador.js`, y usa la librería oficial `google-auth-library` (OAuth 2.0 con OpenID Connect).
+
+1. En la pantalla de ingreso, el usuario pulsa **Ingresar con Google**. El navegador va a `GET /auth/google`.
+2. El servidor crea un `state` aleatorio, lo guarda en la sesión y redirige a Google pidiendo `openid email profile`. Le pasa `hd=fesc.edu.co` para que Google muestre las cuentas institucionales, pero eso solo es una sugerencia.
+3. El usuario elige su cuenta y Google lo devuelve a `GET /auth/google/callback?code=...&state=...`.
+4. El servidor comprueba que el `state` sea el mismo que guardó. Si no coincide, vuelve al ingreso con `?error=estado`.
+5. Cambia el `code` por un `id_token` y **verifica su firma** con las claves de Google y que fue emitido para nuestro `GOOGLE_CLIENT_ID`.
+6. **RN-09, en el servidor:** si `email_verified` no es `true`, o el dominio del correo no es exactamente `DOMINIO_PERMITIDO`, vuelve al ingreso con `?error=no-verificado` o `?error=dominio`. **No se crea ningún usuario.**
+7. Busca al usuario por correo. Si no existe, lo crea con rol **estudiante** (HU01). Si existe pero está inactivo, vuelve con `?error=inactivo`.
+8. Abre la sesión y redirige al cliente (`CLIENT_URL`). El cliente convierte cada `?error=...` en un mensaje claro (HU02).
+
+Si `GOOGLE_CLIENT_ID` o `GOOGLE_CLIENT_SECRET` están vacíos, `/auth/google` vuelve al ingreso con `?error=google-no-configurado`.
+
+### Configurar Google
+
+1. En [Google Cloud Console](https://console.cloud.google.com), crear un proyecto y configurar la pantalla de consentimiento en modo **de prueba**, agregando como usuarios de prueba los correos del equipo (hasta 100).
+2. Crear credenciales **OAuth 2.0 · Aplicación web** con la URI de redirección `http://localhost:3000/auth/google/callback`.
+3. Copiar el ID y el secreto en `server/.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`). Ese archivo no se sube a Git.
+
+### Sesión
 
 La sesión se guarda en el servidor (tabla `sesiones`) y el navegador solo recibe una cookie `reservafesc.sid` con estas opciones (RNF-04):
 
@@ -125,6 +157,7 @@ Al ingresar, `req.session.regenerate` cambia el identificador de la sesión, y e
 - `requiereSesion` (en `middlewares/sesion.js`) busca al usuario en la base **en cada petición**. El rol nunca se toma de la cookie ni de lo que envía el navegador, así que un cambio de rol aplica en la siguiente petición. Si no hay sesión, o el usuario ya no existe o está inactivo, responde **401**.
 - `requiereRol("administrador")` deja pasar solo a esos roles y a los demás les responde **403**, aunque escriban la dirección a mano.
 - La regla «solo quien la solicitó puede cancelarla» se revisa en el servicio, porque depende de la reserva.
+- **RN-08:** al cambiar un rol, `usuarios.servicio.js` abre una transacción y bloquea (`FOR UPDATE`) las filas de los administradores activos. Si el usuario es el único administrador, responde 409. El bloqueo evita que dos cambios al mismo tiempo dejen el sistema sin administrador.
 
 ## 5. Validaciones y manejo de errores
 
@@ -179,6 +212,7 @@ Las pruebas usan la base `reservafesc_pruebas`, que se borra y se vuelve a crear
 | --- | --- |
 | `pruebas/reservas.test.js` | RN-01 a RN-07 y RN-10: crear, choque de horario, fecha, capacidad, datos inválidos, aula desactivada, aprobar, rechazar, cancelar y «mis reservas». |
 | `pruebas/permisos.test.js` | 403 para estudiante y docente en las rutas de administrador, 401 sin sesión, cierre de sesión. |
+| `pruebas/autenticacion.test.js` | RN-09 (dominio y correo verificado, sin crear usuario), usuario nuevo como estudiante, `state` inválido, cookie httpOnly, cambio de rol, RN-08. |
 | `pruebas/aulas.test.js` | Listado, creación con nombre repetido, desactivación con historial y disponibilidad por franja. |
 
-Resultado al 29 de diciembre de 2026: **26 pruebas, 26 aprobadas**.
+Resultado al 29 de diciembre de 2026: **38 pruebas, 38 aprobadas**.

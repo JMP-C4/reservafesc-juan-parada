@@ -68,3 +68,8 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué se preguntó:** Construir el servidor Express por capas, el esquema de PostgreSQL y la API de aulas y reservas con las reglas RN-01 a RN-10 de la especificación, partiendo de las aulas y validaciones de los laboratorios.
 - **Qué sirvió:** El índice único parcial para RN-02, el `CHECK` para RN-05, leer el rol de la base en cada petición y calcular «hoy» con la hora de Colombia.
 - **Qué se corrigió o verificó:** La base de Docker no conectaba porque en el computador ya hay un PostgreSQL 18 instalado en el puerto 5432; se movió la de Docker al 5433 en lugar de detener el servicio. Se ejecutaron las 26 pruebas automáticas contra una base aparte y todas pasaron.
+
+## Proyecto final · Ingreso con Google y roles (Camilo Ramirez)
+- **Qué se preguntó:** Implementar el ingreso con Google restringido al dominio (RN-09), la sesión con cookie httpOnly, la administración de roles y RN-08.
+- **Qué sirvió:** Verificar la firma del `id_token` con `google-auth-library`, usar un `state` aleatorio y bloquear las filas de administradores con `FOR UPDATE` dentro de una transacción.
+- **Qué se corrigió o verificó:** El parámetro `hd` de Google solo es una sugerencia, así que la comprobación del dominio se hace en el servidor comparando el dominio exacto del correo; se probó con `@gmail.com`, `@fesc.edu.co.malo.com` y `@otrofesc.edu.co`, y en ningún caso se crea el usuario. 38 pruebas aprobadas. El flujo real con Google no se pudo probar porque faltan las credenciales del equipo.
