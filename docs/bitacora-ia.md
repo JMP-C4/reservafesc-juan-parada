@@ -79,6 +79,15 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué sirvió:** Buscar el enlace en archivos, historial, issues y Project; registrar las validaciones y renders reales; y dejar explícitos los pasos que requieren otro integrante.
 - **Qué se corrigió o verificó:** No se encontró un enlace de Figma verificable. Los PR quedaron preparados para revisión ajena y no se aprobaron ni fusionaron desde la cuenta autora.
 
+## Laboratorio 5 · React y publicación (Camilo Ramirez)
+- **Qué se preguntó:** Cómo crear `react/camilo` con Vite, separar `TarjetaAula` y `datos.js`, filtrar con `useState` sin distinguir mayúsculas, agregar el contador (opción B2) y el formulario de reserva (tarea A), y cómo documentar la publicación en GitHub Pages.
+- **Qué sirvió:** Calcular `filtradas` y el contador en cada render en lugar de guardarlos en otro estado; usar `aula.nombre` como `key`; `preventDefault` y `find` en el formulario.
+- **Qué se corrigió o verificó:** Al probar en Edge apareció un 404 en la consola por `favicon.ico`, que Vite no trae en este proyecto; se agregó `<link rel="icon" href="data:,">` y la consola quedó sin errores. Se verificó que la dirección de Pages todavía responde 404 porque los PR del sitio no están fusionados, así que en el README quedó marcada como pendiente en lugar de darla por publicada. Pruebas: `b2` → 1 aula, `B2` → 1, `1` → 3 aulas, `zzz` → mensaje sin resultados; formulario A103/20 → reserva enviada, B201/10 → ocupada, A103/31 → sin cupo, campos vacíos y 0 → mensaje de validación, sin recargar la página. Capturas en `docs/evidencias-lab5-camilo/`.
+
+## Informe del Laboratorio 5 y tarea individual (Camilo Ramirez)
+- **Qué se preguntó:** Redactar el informe de evidencias del Laboratorio 5 y completar las partes C (cierre del Sprint 1) y D (bitácora final del módulo) de la tarea.
+- **Qué sirvió:** La estructura del informe (igual a la del Laboratorio 4), las tablas de pruebas armadas con los resultados reales y la organización de las lecciones a partir de las entradas anteriores de esta bitácora.
+- **Qué se corrigió o verificó:** Los prompts que aparecen en la bitácora final están marcados como «resumidos», porque esta bitácora guardó la idea de lo que se pidió y no el texto exacto. El estado de las historias se puso «En revisión» y no «Terminado», porque ninguna está en `main` según la definición de terminado. El texto se revisó para que coincida con lo que se puede comprobar en el repositorio.
 # Laboratorio 5
 
 ## React y cierre del Sprint 1
