@@ -1,0 +1,137 @@
+{
+  "fecha": "2026-12-18T12:50:09.730Z",
+  "baseUrl": "http://127.0.0.1:4174",
+  "navegador": "Chromium mediante Playwright",
+  "resumen": {
+    "total": 7,
+    "correctos": 7,
+    "fallos": 0
+  },
+  "resultados": [
+    {
+      "nombre": "listado inicial escritorio",
+      "estado": "OK",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "ancho": {
+        "viewport": 1280,
+        "documento": 1280
+      },
+      "sinDesplazamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "tarjetas": 5,
+      "estadoRegion": "5 aulas"
+    },
+    {
+      "nombre": "filtro por nombre",
+      "estado": "OK",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "ancho": {
+        "viewport": 1280,
+        "documento": 1280
+      },
+      "sinDesplazamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "entrada": "b2",
+      "titulos": [
+        "Aula B201"
+      ]
+    },
+    {
+      "nombre": "filtros combinados y sin resultados",
+      "estado": "OK",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ancho": {
+        "viewport": 390,
+        "documento": 390
+      },
+      "sinDesplazamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "entradaNombre": "1",
+      "capacidadMinima": 31,
+      "tarjetas": 0,
+      "estadoRegion": "Sin resultados"
+    },
+    {
+      "nombre": "reserva válida",
+      "estado": "OK",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "ancho": {
+        "viewport": 1280,
+        "documento": 1280
+      },
+      "sinDesplazamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "aula": "A103",
+      "personas": 20,
+      "mensaje": "Reserva enviada"
+    },
+    {
+      "nombre": "reserva sin cupo",
+      "estado": "OK",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "ancho": {
+        "viewport": 1280,
+        "documento": 1280
+      },
+      "sinDesplazamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "aula": "A103",
+      "personas": 40,
+      "mensaje": "Sin cupo"
+    },
+    {
+      "nombre": "aula ocupada",
+      "estado": "OK",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "ancho": {
+        "viewport": 1280,
+        "documento": 1280
+      },
+      "sinDesplazamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "aula": "B201",
+      "personas": 5,
+      "mensaje": "Aula ocupada"
+    },
+    {
+      "nombre": "formulario móvil",
+      "estado": "OK",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ancho": {
+        "viewport": 390,
+        "documento": 390
+      },
+      "sinDesplazamientoHorizontal": true,
+      "erroresConsola": [],
+      "erroresPagina": [],
+      "aulaPreseleccionada": "C305"
+    }
+  ]
+}

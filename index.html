@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ReservaFESC · Aulas</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/filtro.js" defer></script>
   </head>
   <body>
     <header>
@@ -22,25 +25,20 @@
 
       <section>
         <h2>Listado de aulas</h2>
+        <div class="filtros">
+          <p>
+            <label for="buscador">Buscar por nombre</label>
+            <input type="search" id="buscador" autocomplete="off">
+          </p>
+          <p>
+            <label for="capacidad-minima">Capacidad mínima</label>
+            <input type="number" id="capacidad-minima" min="0" value="0">
+          </p>
+        </div>
+        <p id="mensaje-lista" class="mensaje" role="status" aria-live="polite"></p>
 
-        <div class="aulas">
-          <article class="tarjeta">
-            <h3>Aula A103</h3>
-            <p>Capacidad: 30 puestos</p>
-            <a class="boton" href="reserva.html">Reservar</a>
-          </article>
-
-          <article class="tarjeta">
-            <h3>Aula B201</h3>
-            <p>Capacidad: 20 puestos</p>
-            <a class="boton" href="reserva.html">Reservar</a>
-          </article>
-
-          <article class="tarjeta">
-            <h3>Aula C305</h3>
-            <p>Capacidad: 45 puestos</p>
-            <a class="boton" href="reserva.html">Reservar</a>
-          </article>
+        <div class="aulas" id="lista-aulas">
+          <noscript>Active JavaScript para consultar las aulas disponibles.</noscript>
         </div>
       </section>
     </main>
