@@ -2,6 +2,12 @@
 
 Aplicación web para reservar aulas y equipos del programa.
 
+## Laboratorio 5
+
+La práctica individual de David está en [`react/david`](react/david) e incluye componente, props, `map`, `key`, estilos adaptables, estado y búsqueda.
+
+**Sitio publicado:** pendiente de revisión externa y fusión de la cadena de pull requests. No existe todavía una URL pública verificada.
+
 ### Integrantes
 
 - Juan Marco Parada

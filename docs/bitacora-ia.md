@@ -38,6 +38,21 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué sirvió:** Actualizar `main` mediante avance rápido, trabajar en una rama nueva y documentar únicamente usos de IA respaldados por esta sesión.
 - **Qué se corrigió o verificó:** Se corrigió el encabezado del README y se creó esta bitácora para revisión del equipo mediante pull request.
 
+## Laboratorio 3 - CSS y diseño responsive
+
+- **Qué se pidió:** Ejecutar la guía del Día 3 con ramas por rol, CSS mobile-first, pruebas reales, evidencias y un PDF consolidado.
+- **Qué aportó la IA:** Interpretó la dependencia de la rama base, preparó cambios separados por sección, construyó la integración, automatizó capturas y midió el ancho real del documento en Chrome.
+- **Qué se verificó:** Los HTML ya estaban fusionados en `main`; la hoja CSS carga; no hay desplazamiento horizontal a 390, 768 ni 1280 px; el foco por teclado es visible; los HTML no presentan errores en `html-validate`.
+- **Límites respetados:** No se inventó un enlace de Figma, no se aprobaron ni fusionaron PR propios y el Project no se marcó como Done mientras falta revisión externa.
+
+## Laboratorio 4 - JavaScript y DOM
+
+- **Qué se pidió:** Implementar el Laboratorio 4 completo sobre la cabeza verificable del PR #20, sin alterar `main` ni simular revisiones externas.
+- **Qué aportó la IA:** Separó datos/listado, filtros y validación en ramas dependientes; integró las mismas modificaciones en `feature/laboratorio-4`; preparó pruebas funcionales reproducibles y consolidó evidencias.
+- **Qué se verificó:** Cinco tarjetas dinámicas; filtro por nombre y capacidad; estado sin resultados; reservas válida, sin cupo y en aula ocupada; preselección desde tarjeta; responsive real a 390 y 1280 px; cero errores de consola y de página.
+- **Corrección durante las pruebas:** La primera versión del arnés usó una opción incorrecta de viewport y dos campos homónimos. Se corrigió antes de aceptar resultados y se repitieron los siete escenarios con viewport móvil real.
+- **Límites respetados:** No se modificó `main`, no se aprobaron ni fusionaron PR propios, no se inventaron aprobaciones ni evidencia de Figma y el Project quedó bajo revisión.
+
 # Laboratorio 2
 
 ## Interpretación y auditoría inicial
@@ -73,3 +88,11 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué se preguntó:** Redactar el informe de evidencias del Laboratorio 5 y completar las partes C (cierre del Sprint 1) y D (bitácora final del módulo) de la tarea.
 - **Qué sirvió:** La estructura del informe (igual a la del Laboratorio 4), las tablas de pruebas armadas con los resultados reales y la organización de las lecciones a partir de las entradas anteriores de esta bitácora.
 - **Qué se corrigió o verificó:** Los prompts que aparecen en la bitácora final están marcados como «resumidos», porque esta bitácora guardó la idea de lo que se pidió y no el texto exacto. El estado de las historias se puso «En revisión» y no «Terminado», porque ninguna está en `main` según la definición de terminado. El texto se revisó para que coincida con lo que se puede comprobar en el repositorio.
+# Laboratorio 5
+
+## React y cierre del Sprint 1
+
+- **Qué se preguntó:** Ejecutar el Laboratorio 5 desde la cabeza exacta del Laboratorio 4 sin alterar `main`, sin aprobar ni fusionar trabajo propio y conservando evidencia auténtica.
+- **Qué sirvió:** Auditar el commit base y PR #25; crear la práctica `react/david`; preparar datos, componente, props, `map`, `key`, estado y búsqueda; automatizar lint, pruebas unitarias, build y cinco escenarios de navegador.
+- **Qué se corrigió o verificó:** La primera ejecución reveló una configuración incompatible de ESLint y un aislamiento incompleto de pruebas; ambas se corrigieron. La primera prueba responsive usaba una opción incorrecta de Playwright (`viewportSize`) y detectó un falso ancho de 1280 px; se cambió por `viewport` y la repetición confirmó 390 px, una columna, cero desbordamiento y cero errores de consola.
+- **Límite respetado:** No se habilitó GitHub Pages, no se inventó una URL, no se fusionó PR #25 y no se asignaron acciones a identidades del equipo sin confirmación.
