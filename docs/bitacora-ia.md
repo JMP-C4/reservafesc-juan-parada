@@ -79,6 +79,35 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué sirvió:** Buscar el enlace en archivos, historial, issues y Project; registrar las validaciones y renders reales; y dejar explícitos los pasos que requieren otro integrante.
 - **Qué se corrigió o verificó:** No se encontró un enlace de Figma verificable. Los PR quedaron preparados para revisión ajena y no se aprobaron ni fusionaron desde la cuenta autora.
 
+## Proyecto final · Backend y base de datos (Camilo Ramirez)
+- **Qué se preguntó:** Construir el servidor Express por capas, el esquema de PostgreSQL y la API de aulas y reservas con las reglas RN-01 a RN-10 de la especificación, partiendo de las aulas y validaciones de los laboratorios.
+- **Qué sirvió:** El índice único parcial para RN-02, el `CHECK` para RN-05, leer el rol de la base en cada petición y calcular «hoy» con la hora de Colombia.
+- **Qué se corrigió o verificó:** La base de Docker no conectaba porque en el computador ya hay un PostgreSQL 18 instalado en el puerto 5432; se movió la de Docker al 5433 en lugar de detener el servicio. Se ejecutaron las 26 pruebas automáticas contra una base aparte y todas pasaron.
+
+## Proyecto final · Ingreso con Google y roles (Camilo Ramirez)
+- **Qué se preguntó:** Implementar el ingreso con Google restringido al dominio (RN-09), la sesión con cookie httpOnly, la administración de roles y RN-08.
+- **Qué sirvió:** Verificar la firma del `id_token` con `google-auth-library`, usar un `state` aleatorio y bloquear las filas de administradores con `FOR UPDATE` dentro de una transacción.
+- **Qué se corrigió o verificó:** El parámetro `hd` de Google solo es una sugerencia, así que la comprobación del dominio se hace en el servidor comparando el dominio exacto del correo; se probó con `@gmail.com`, `@fesc.edu.co.malo.com` y `@otrofesc.edu.co`, y en ningún caso se crea el usuario. 38 pruebas aprobadas. El flujo real con Google no se pudo probar porque faltan las credenciales del equipo.
+
+## Proyecto final · Cliente React (Camilo Ramirez)
+- **Qué se preguntó:** Construir el cliente con React Router a partir del diseño del Laboratorio 3 y los componentes del Laboratorio 5, con pantallas por rol y administración.
+- **Qué sirvió:** Copiar `css/styles.css` sin cambios y reutilizar sus clases; calcular la lista filtrada en cada render; un solo `api()` para manejar errores con mensajes claros; filas apiladas en lugar de tablas para el celular.
+- **Qué se corrigió o verificó:** Se recorrió toda la app en Edge con los tres roles y 28 comprobaciones, todas aprobadas. Dos comprobaciones fallaron una vez porque la prueba miraba la lista antes de que se recargara; se corrigió la prueba, no la app. La consola mostraba 401 al abrir la página porque `/api/sesion` respondía 401 sin sesión; se cambió para que responda `null`. Los botones no heredaban la tipografía y se corrigió en `app.css`.
+
+## Proyecto final · Dashboard de estadísticas (Camilo Ramirez)
+- **Qué se preguntó:** Construir HU17 a HU19 (ocupación por aula, reservas por día y tasa de aprobación) con su endpoint, sus pruebas y la pantalla con gráficos.
+- **Qué sirvió:** `generate_series` para que los días sin reservas salgan con 0, `LEFT JOIN` para que las aulas sin reservas aparezcan, y comparar cada cifra de la API con un conteo manual en SQL. Mostrar la tasa como un número grande en lugar de un gráfico.
+- **Qué se corrigió o verificó:** Los colores primarios de la marca no pasaron el validador de paletas para gráficos (quedaban muy oscuros en claro y muy claros en oscuro); se eligió `#2f8a5b` / `#4fae7c`, que sí pasan. En modo claro la captura salía con los gráficos vacíos porque se tomaba durante la animación de entrada; se quitó la animación y se volvió a comprobar. Recharts hacía que el paquete pasara de 500 kB y se cargó el dashboard aparte con `React.lazy`. 43 pruebas del servidor aprobadas.
+
+## Proyecto final · Integración continua y documentación (Camilo Ramirez)
+- **Qué se preguntó:** Crear el flujo de GitHub Actions (HU25), la documentación OpenAPI de la API, el documento de ingeniería y los pasos de instalación del README, comparando cada apartado con la lista de la especificación.
+- **Qué sirvió:** Un servicio de PostgreSQL dentro del flujo de CI para que las pruebas usen una base real; una prueba que llama a cada ruta de `openapi.yaml` para que la documentación no se desactualice; medir los tiempos de respuesta con `curl` en lugar de suponerlos (RNF-05).
+- **Qué se corrigió o verificó:** El primer borrador de `openapi.yaml` tenía mal una franja (12:00-14:00 en lugar de 18:00-20:00) y decía que el ingreso de desarrollo responde 404 con un correo desconocido, cuando responde 401; se corrigieron comparando con el código. Se comprobó que la prueba de documentación falla si se agrega una ruta inventada. El documento de ingeniería marca como no hechas las extensiones HU15, HU16, HU20 y HU21, y deja escrito que falta probar Google con credenciales reales, probar Firefox a mano y activar la protección de `main`. 45 pruebas del servidor aprobadas.
+
+## Proyecto final · Informe de cumplimiento de la especificación (Camilo Ramirez)
+- **Qué se preguntó:** Redactar un informe en Word que compare cada apartado de la especificación del sistema con lo construido.
+- **Qué sirvió:** Revisar la especificación tabla por tabla (roles, RN, modelo de datos, tecnologías, HU, RNF y documentos) y apoyar cada afirmación en una prueba o una captura del repositorio.
+- **Qué se corrigió o verificó:** Al comparar se encontró que `docs/ingenieria.md` tenía cruzados los números RNF-01 a RNF-04 (el texto extraído del PDF venía desordenado); se corrigieron. El informe marca como pendientes las credenciales de Google, la protección de `main`, Firefox y las extensiones HU-15, HU-16, HU-20 y HU-21.
 ## Laboratorio 5 · React y publicación (Camilo Ramirez)
 - **Qué se preguntó:** Cómo crear `react/camilo` con Vite, separar `TarjetaAula` y `datos.js`, filtrar con `useState` sin distinguir mayúsculas, agregar el contador (opción B2) y el formulario de reserva (tarea A), y cómo documentar la publicación en GitHub Pages.
 - **Qué sirvió:** Calcular `filtradas` y el contador en cada render en lugar de guardarlos en otro estado; usar `aula.nombre` como `key`; `preventDefault` y `find` en el formulario.
