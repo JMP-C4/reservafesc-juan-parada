@@ -38,6 +38,13 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué sirvió:** Actualizar `main` mediante avance rápido, trabajar en una rama nueva y documentar únicamente usos de IA respaldados por esta sesión.
 - **Qué se corrigió o verificó:** Se corrigió el encabezado del README y se creó esta bitácora para revisión del equipo mediante pull request.
 
+## Laboratorio 3 - CSS y diseño responsive
+
+- **Qué se pidió:** Ejecutar la guía del Día 3 con ramas por rol, CSS mobile-first, pruebas reales, evidencias y un PDF consolidado.
+- **Qué aportó la IA:** Interpretó la dependencia de la rama base, preparó cambios separados por sección, construyó la integración, automatizó capturas y midió el ancho real del documento en Chrome.
+- **Qué se verificó:** Los HTML ya estaban fusionados en `main`; la hoja CSS carga; no hay desplazamiento horizontal a 390, 768 ni 1280 px; el foco por teclado es visible; los HTML no presentan errores en `html-validate`.
+- **Límites respetados:** No se inventó un enlace de Figma, no se aprobaron ni fusionaron PR propios y el Project no se marcó como Done mientras falta revisión externa.
+
 # Laboratorio 2
 
 ## Interpretación y auditoría inicial

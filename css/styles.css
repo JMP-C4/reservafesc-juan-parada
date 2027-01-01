@@ -1,0 +1,195 @@
+/* ===== 1. Base y variables ===== */
+:root {
+  --color-primario: #9f1239;
+  --color-primario-oscuro: #881337;
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #1e293b;
+  --color-texto-suave: #475569;
+  --color-borde: #cbd5e1;
+  --color-foco: #f59e0b;
+  --espacio: 1rem;
+  --radio: 0.75rem;
+  --sombra: 0 0.5rem 1.5rem rgb(15 23 42 / 10%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+main {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin-top: 0;
+  color: var(--color-primario-oscuro);
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+a {
+  color: inherit;
+}
+
+footer {
+  padding: 1.5rem var(--espacio);
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+/* ===== 2. Encabezado y menú ===== */
+header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem max(1rem, calc((100% - 72rem) / 2));
+  color: #ffffff;
+  background: var(--color-primario);
+}
+
+.marca {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+nav a {
+  padding: 0.4rem 0;
+  text-underline-offset: 0.25rem;
+}
+
+nav a:hover {
+  text-decoration-thickness: 0.15rem;
+}
+
+/* ===== 3. Tarjetas de aulas ===== */
+.aulas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.tarjeta h3 {
+  margin-top: 0;
+}
+
+.tarjeta p {
+  flex-grow: 1;
+}
+
+.boton {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  background: var(--color-primario);
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--color-primario-oscuro);
+}
+
+/* ===== 4. Formulario ===== */
+.formulario {
+  width: min(100%, 38rem);
+  padding: 1.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+}
+
+.formulario p {
+  margin: 0 0 1.25rem;
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.formulario input,
+.formulario select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 0.4rem;
+  color: var(--color-texto);
+  font: inherit;
+  background: #ffffff;
+}
+
+:where(a, button, input, select):focus-visible {
+  outline: 0.2rem solid var(--color-foco);
+  outline-offset: 0.2rem;
+}
+
+/* ===== 5. Responsive ===== */
+@media (min-width: 48rem) {
+  header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .aulas {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+}
