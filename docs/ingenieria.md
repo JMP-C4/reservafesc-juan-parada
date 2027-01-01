@@ -48,10 +48,10 @@ Hoy, reservar un aula en la FESC depende de preguntar en persona o por mensajes,
 
 | Código | Requisito | Cómo se cumple |
 | --- | --- | --- |
-| RNF-01 | Ningún secreto en el repositorio | `.env` está en `.gitignore`; solo se sube `.env.example` con nombres y valores de ejemplo. |
-| RNF-02 | Consultas con parámetros | Todo el SQL usa `$1, $2…`; ver sección 5. |
-| RNF-03 | Sesión en cookie httpOnly; rutas privadas con sesión y rol | `requiereSesion` y `requiereRol` en cada ruta privada. |
-| RNF-04 | Escapar los datos al mostrarlos | React escribe los datos como texto; el código no usa `innerHTML` ni `dangerouslySetInnerHTML`. |
+| RNF-01 | Consultas con parámetros | Todo el SQL usa `$1, $2…`; ver sección 5. |
+| RNF-02 | Escapar los datos al mostrarlos | React escribe los datos como texto; el código no usa `innerHTML` ni `dangerouslySetInnerHTML`. |
+| RNF-03 | Ningún secreto en el repositorio | `.env` está en `.gitignore`; solo se sube `.env.example` con nombres y valores de ejemplo. |
+| RNF-04 | Sesión en cookie httpOnly; rutas privadas con sesión y rol | `requiereSesion` y `requiereRol` en cada ruta privada. |
 | RNF-05 | Listado y dashboard en menos de 1 s | Medido con los datos de prueba: listado de aulas 7 ms, mis reservas 6 ms, pendientes 9 ms, dashboard de un año 10 ms (peor caso 34 ms en la primera llamada). |
 | RNF-06 | Etiquetas, teclado y contraste | Cada campo tiene `label`; foco visible del Laboratorio 3; colores del gráfico revisados con un validador de contraste. Ver `frontend.md`. |
 | RNF-07 | Chrome y Firefox, de 390 a 1280 px | Probado en Edge (mismo motor que Chrome) a 390 y 1280 px. Firefox no se probó de forma automática. |
@@ -99,14 +99,14 @@ Dentro del servidor, una petición pasa por **ruta → middleware de sesión y r
 
 | Riesgo | Cómo se evitó |
 | --- | --- |
-| Inyección SQL | Todas las consultas usan parámetros (`$1`). Lo único que se arma con texto son listas de columnas fijas escritas en el código, nunca datos del usuario (RNF-02). |
-| Robo de la sesión con un script (XSS) | La cookie es `httpOnly`, así que JavaScript no la puede leer. React escribe los datos como texto y no se usa `innerHTML` (RNF-04). |
+| Inyección SQL | Todas las consultas usan parámetros (`$1`). Lo único que se arma con texto son listas de columnas fijas escritas en el código, nunca datos del usuario (RNF-01). |
+| Robo de la sesión con un script (XSS) | La cookie es `httpOnly`, así que JavaScript no la puede leer. React escribe los datos como texto y no se usa `innerHTML` (RNF-02 y RNF-04). |
 | Peticiones falsas desde otro sitio (CSRF) | La cookie es `sameSite: lax`: el navegador no la envía en un `POST`, `PUT` o `PATCH` que venga de otro sitio. |
 | Ingreso con una cuenta ajena a la FESC | El servidor verifica la firma del `id_token` con `google-auth-library`, exige `email_verified` y compara el dominio exacto. Se probó con `@gmail.com`, `@fesc.edu.co.malo.com` y `@otrofesc.edu.co`. |
 | Robo del inicio de sesión a mitad de camino | Un `state` aleatorio por intento, que se compara a la vuelta de Google. Al ingresar se regenera la sesión. |
-| Saltarse el menú escribiendo la dirección | Cada ruta de la API exige sesión (401) y rol (403); el menú y `RutaProtegida` solo ayudan al usuario (RNF-03). |
+| Saltarse el menú escribiendo la dirección | Cada ruta de la API exige sesión (401) y rol (403); el menú y `RutaProtegida` solo ayudan al usuario (RNF-04). |
 | Dejar el sistema sin administrador | RN-08 en una transacción con `FOR UPDATE` sobre los administradores activos. |
-| Secretos en el repositorio | `.env` ignorado; `SESSION_SECRET` obligatorio al arrancar; cookie `secure` en producción (RNF-01). |
+| Secretos en el repositorio | `.env` ignorado; `SESSION_SECRET` obligatorio al arrancar; cookie `secure` en producción (RNF-03). |
 | Peticiones enormes | El cuerpo JSON se limita a 20 kB y el rango del dashboard a 366 días. |
 | Ingreso de desarrollo usado en producción | `POST /auth/desarrollo` no existe si `NODE_ENV=production`, aunque la variable esté activa. |
 
