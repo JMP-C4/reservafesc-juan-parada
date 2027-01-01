@@ -78,3 +78,12 @@ Esta bitácora registra de forma transparente los usos de IA realizados durante 
 - **Qué se preguntó:** Cómo completar la documentación sin inventar el enlace de Figma, aprobaciones de terceros o fusiones en `main`.
 - **Qué sirvió:** Buscar el enlace en archivos, historial, issues y Project; registrar las validaciones y renders reales; y dejar explícitos los pasos que requieren otro integrante.
 - **Qué se corrigió o verificó:** No se encontró un enlace de Figma verificable. Los PR quedaron preparados para revisión ajena y no se aprobaron ni fusionaron desde la cuenta autora.
+
+# Laboratorio 5
+
+## React y cierre del Sprint 1
+
+- **Qué se preguntó:** Ejecutar el Laboratorio 5 desde la cabeza exacta del Laboratorio 4 sin alterar `main`, sin aprobar ni fusionar trabajo propio y conservando evidencia auténtica.
+- **Qué sirvió:** Auditar el commit base y PR #25; crear la práctica `react/david`; preparar datos, componente, props, `map`, `key`, estado y búsqueda; automatizar lint, pruebas unitarias, build y cinco escenarios de navegador.
+- **Qué se corrigió o verificó:** La primera ejecución reveló una configuración incompatible de ESLint y un aislamiento incompleto de pruebas; ambas se corrigieron. La primera prueba responsive usaba una opción incorrecta de Playwright (`viewportSize`) y detectó un falso ancho de 1280 px; se cambió por `viewport` y la repetición confirmó 390 px, una columna, cero desbordamiento y cero errores de consola.
+- **Límite respetado:** No se habilitó GitHub Pages, no se inventó una URL, no se fusionó PR #25 y no se asignaron acciones a identidades del equipo sin confirmación.
