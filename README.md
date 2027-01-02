@@ -26,6 +26,8 @@ React 19 + Vite + React Router + Recharts · Node.js + Express 5 · PostgreSQL 1
 ```bash
 git clone https://github.com/JMP-C4/reservafesc-juan-parada.git
 cd reservafesc-juan-parada
+git switch Develop
+git pull origin Develop
 
 # 1. Base de datos (PostgreSQL en Docker, puerto 5433)
 docker compose up -d
@@ -37,7 +39,7 @@ cp .env.example .env        # en Windows (PowerShell): Copy-Item .env.example .e
 npm run db:crear            # crea las tablas y carga los datos de prueba
 npm run dev                 # API en http://localhost:3000
 
-# 3. Cliente (en otra terminal)
+# 3. Cliente (en otra terminal, desde la raíz del repositorio)
 cd client
 npm install
 npm run dev                 # abrir http://localhost:5173
